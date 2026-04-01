@@ -1,0 +1,12 @@
+yarik_nokia_phone:
+  name: yarik_nokia_phone
+  mac:
+  icon:
+  picture:
+  track: true
+yana_xiaomi_a1_phone:
+  name: yana_xiaomi_a1_phone
+  mac:
+  icon:
+  picture:
+  track: true

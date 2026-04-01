@@ -1,0 +1,14 @@
+title: Home Assistant
+views:
+  - !include lovelace/0010_main.yaml
+  - !include lovelace/0020_Switches.yaml
+  - !include lovelace/0030_Ruch.yaml
+  - !include lovelace/0040_Obihrivachi.yaml
+  - !include lovelace/0050_Grafiki.yaml
+  - !include lovelace/0060_Osvitlennya.yaml
+  - !include lovelace/0070_Tajmery.yaml
+  - !include lovelace/0080_Reporty.yaml
+  - !include lovelace/0090_Pogoda.yaml
+  - !include lovelace/0100_Pidkluchennya.yaml
+  - !include lovelace/0110_Zaryad_batarei.yaml
+  - !include lovelace/0120_Last_Seen.yaml

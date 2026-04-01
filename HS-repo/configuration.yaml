@@ -1,0 +1,87 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+homeassistant:
+  packages: !include_dir_merge_named includes/packages
+  latitude: !secret latitude_coord
+  longitude: !secret longitude_coord
+
+
+lovelace:
+  mode: yaml
+  resources:
+    - url: /hacsfiles/lovelace-time-picker-card/time-picker-card.js
+      type: module
+#device_tracker:
+#  - platform: ping
+#    count: 2
+#    scan_interval: 30
+#    hosts:
+#      yana_ping: 192.168.0.92
+
+
+input_button:
+
+#Вынос во внешние файлы
+timer: !include includes/timer.yaml
+input_boolean: !include includes/input_boolean.yaml
+group: !include includes/groups.yaml
+scene: !include includes/scenes.yaml
+recorder: !include includes/recorder.yaml
+var: !include includes/variables.yaml
+yeelight: !include includes/yeelight.yaml
+
+#Вынос во внешние папки
+sensor: !include_dir_merge_list includes/sensor
+sql: !include_dir_merge_list includes/sql
+binary_sensor: !include_dir_merge_list includes/binary_sensor
+script: !include_dir_merge_named includes/scripts
+automation: !include_dir_merge_list includes/automation
+template: !include_dir_merge_list includes/template
+
+#telegram_bot:
+#  - platform: polling
+#    api_key: !secret telegram_bot_lech
+#    allowed_chat_ids:
+#      - !secret telegram_user1
+#      - !secret telegram_user2
+
+#sonoff:
+#  username: iaroslav@post.cz
+#  password: !secret sonoff_password
+#  mode: local
+#  reload: always
+
+
+notify:
+
+  - name: telegram_userID1
+    platform: telegram
+    chat_id: !secret telegram_user1
+
+  - name: telegram_userID2
+    platform: telegram
+    chat_id: !secret telegram_user2
+
+
+
+
+panel_custom:
+  - name: server_state
+    sidebar_title: 'Система'
+    sidebar_icon: mdi:server
+    js_url: /api/hassio/app/entrypoint.js
+    url_path: 'hassio/system'
+    embed_iframe: true
+    require_admin: true
+    config:
+      ingress: core_configurator 
