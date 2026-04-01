@@ -1,0 +1,173 @@
+- binary_sensor:
+    - device_class: presence
+      default_entity_id: binary_sensor.super_at_home
+      name: "Чи є хтось вдома"
+      state: >
+        {{ is_state('device_tracker.pixel_6_78', 'home')
+           or is_state('device_tracker.pixel_nazar', 'home')
+           or is_state('device_tracker.pixel_artem', 'home') }}
+
+- binary_sensor:
+
+    # ===== ЗАГАЛЬНИЙ РУХ =====
+    - device_class: motion
+      default_entity_id: binary_sensor.super_motion
+      name: "Рух в домі"
+      state: >
+        {{ is_state('binary_sensor.dat_ruch_tual1_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_tual2_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_vanna1_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_vanna2_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_kuchnya_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_komora_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_vital_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_ditach_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_spal_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_kor1_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_kor2_occupancy', 'on') }}
+
+    - device_class: motion
+      default_entity_id: binary_sensor.super_koridor_motion
+      name: "Рух в коридорі"
+      state: >
+        {{ is_state('binary_sensor.dat_ruch_kor1_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_kor2_occupancy', 'on') }}
+
+    - device_class: motion
+      default_entity_id: binary_sensor.super_vanna_motion
+      name: "Рух в ванні"
+      state: >
+        {{ is_state('binary_sensor.dat_ruch_vanna1_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_vanna2_occupancy', 'on') }}
+
+    - device_class: motion
+      default_entity_id: binary_sensor.super_tual_motion
+      name: "Рух в туалеті"
+      state: >
+        {{ is_state('binary_sensor.dat_ruch_tual1_occupancy', 'on')
+           or is_state('binary_sensor.dat_ruch_tual2_occupancy', 'on') }}
+
+    # ===== ТУАЛЕТ =====
+    - device_class: light
+      default_entity_id: binary_sensor.motion_no_light_tualet
+      name: "Рух без світла в туалеті"
+      state: >
+        {{ is_state('light.lamp_tual', 'off')
+           and is_state('binary_sensor.super_tual_motion', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_tualet
+      name: "Світло без руху в туалеті"
+      state: >
+        {{ is_state('light.lamp_tual', 'on')
+           and is_state('binary_sensor.super_tual_motion', 'off') }}
+
+    # ===== ВАННА =====
+    - device_class: light
+      default_entity_id: binary_sensor.motion_no_light_vanna
+      name: "Рух без світла в ванні"
+      state: >
+        {{ is_state('light.lamp_vanna', 'off')
+           and is_state('binary_sensor.super_vanna_motion', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_vanna
+      name: "Світло без руху в ванні"
+      state: >
+        {{ is_state('light.lamp_vanna', 'on')
+           and is_state('binary_sensor.super_vanna_motion', 'off') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_umiv_vanna
+      name: "Світло умив без руху в ванні"
+      state: >
+        {{ is_state('switch.sonoff_1001078db6', 'on')
+           and is_state('binary_sensor.super_vanna_motion', 'off') }}
+
+    # ===== КОРИДОР =====
+    - device_class: light
+      default_entity_id: binary_sensor.motion_no_light_koridor
+      name: "Рух без світла в коридорі"
+      state: >
+        {{ is_state('light.lamp_kor1', 'off')
+           and is_state('binary_sensor.super_koridor_motion', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_koridor
+      name: "Світло без руху в коридорі"
+      state: >
+        {{ is_state('light.lamp_kor1', 'on')
+           and is_state('binary_sensor.super_koridor_motion', 'off') }}
+
+    # ===== КУХНЯ =====
+    - device_class: light
+      default_entity_id: binary_sensor.motion_no_light_kuchnya_up
+      name: "Рух без світла кухня верх"
+      state: >
+        {{ is_state('switch.sw_up_kuchnya', 'off')
+           and is_state('binary_sensor.dat_ruch_kuchnya_occupancy', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_kuchnya_up
+      name: "Світло без руху кухня верх"
+      state: >
+        {{ is_state('switch.sw_up_kuchnya', 'on')
+           and is_state('binary_sensor.dat_ruch_kuchnya_occupancy', 'off') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.motion_no_light_kuchnya_down
+      name: "Рух без світла кухня низ"
+      state: >
+        {{ is_state('switch.sonoff_1000c6761b', 'off')
+           and is_state('binary_sensor.dat_ruch_kuchnya_occupancy', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_kuchnya_down
+      name: "Світло без руху кухня низ"
+      state: >
+        {{ is_state('switch.sonoff_1000c6761b', 'on')
+           and is_state('binary_sensor.dat_ruch_kuchnya_occupancy', 'off') }}
+
+    # ===== КОМОРА =====
+    - device_class: light
+      default_entity_id: binary_sensor.motion_no_light_komora
+      name: "Рух без світла комора"
+      state: >
+        {{ is_state('switch.sw_komora', 'off')
+           and is_state('binary_sensor.dat_ruch_komora_occupancy', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_komora
+      name: "Світло без руху комора"
+      state: >
+        {{ is_state('switch.sw_komora', 'on')
+           and is_state('binary_sensor.dat_ruch_komora_occupancy', 'off') }}
+
+    # ===== ВІТАЛЬНЯ =====
+    - device_class: light
+      default_entity_id: binary_sensor.super_vital_light
+      name: "Світло в вітальні"
+      state: >
+        {{ is_state('switch.sw_vitalnya_left', 'on')
+           or is_state('switch.sw_vitalnya_right', 'on') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_vital
+      name: "Світло без руху вітальня"
+      state: >
+        {{ is_state('binary_sensor.super_vital_light', 'on')
+           and is_state('binary_sensor.dat_ruch_vital_occupancy', 'off') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_ditach
+      name: "Світло без руху дитяча"
+      state: >
+        {{ is_state('switch.sw_dityacha', 'on')
+           and is_state('binary_sensor.dat_ruch_ditach_occupancy', 'off') }}
+
+    - device_class: light
+      default_entity_id: binary_sensor.no_motion_light_spal
+      name: "Світло без руху спальня"
+      state: >
+        {{ is_state('light.sw_spal', 'on')
+           and is_state('binary_sensor.dat_ruch_spal_occupancy', 'off') }}

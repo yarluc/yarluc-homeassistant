@@ -1,0 +1,5 @@
+  - name: Maria DB size
+    db_url: mysql://hass:hass@core-mariadb/homeassistant?charset=utf8
+    query: 'SELECT Round(Sum(data_length + index_length) / 1048576, 2) AS value FROM information_schema.tables WHERE table_schema="homeassistant"'
+    column: 'value'
+    unit_of_measurement: MB

@@ -1,0 +1,26 @@
+- alias: zahrada1_l1_on_at_1700
+  initial_state: true
+  trigger:
+    - platform: time
+      at: "17:00:00"
+  condition:
+    - condition: state
+      entity_id: input_boolean.poliv
+      state: 'on'
+    - condition: state
+      entity_id: binary_sensor.dat_rain1_water_leak
+      state: 'off'
+      for:
+        hours: 5
+  action:
+    - service: switch.turn_on
+      entity_id: switch.zahrada1_l1
+
+- alias: zahrada1_l1_off_at_1710
+  initial_state: true
+  trigger:
+    - platform: time
+      at: "17:10:00"
+  action:
+    - service: switch.turn_off
+      entity_id: switch.zahrada1_l1

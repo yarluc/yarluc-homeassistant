@@ -1,0 +1,137 @@
+title: Switches
+icon: mdi:nintendo-switch
+
+cards:
+
+  - type: vertical-stack
+    cards:
+
+    - type: markdown
+      content: >
+         **Lampochky** 
+
+    - type: horizontal-stack
+      cards:
+        - type: light
+          entity: light.lamp_tual
+          name: Lampochka tualet
+        - type: light
+          entity: light.lamp_kor1
+          name: Lampochka koridor1 vchid
+        - type: light
+          entity: light.lamp_kor2
+          name: Lampochka koridor2
+        - type: light
+          entity: light.lamp_vanna
+          name: Lampochka vanna
+        - type: light
+          entity: light.lamp_komora
+          name: Lampochka komora
+
+    - type: markdown
+      content: >
+         **Peremykachi** 
+
+    - type: horizontal-stack
+      cards:
+        - type: button
+          entity: switch.sw_up_kuchnya
+          name: Kukhnia zverkhu
+        - type: button
+          entity: switch.sonoff_1000c6761b
+          name: Kukhnia robocha poverkhnia
+        - type: button
+          entity: switch.sw_vitalnya_right
+          name: Vitalnia nad stolom
+        - type: button
+          entity: switch.sw_vitalnya_left
+          name: Vitalnia nad dyvanom
+
+    - type: horizontal-stack
+      cards:
+        - type: button
+          entity: switch.sw_dityacha
+          name: Dytiacha
+        - type: button
+          entity: switch.sw_komora
+          name: Komora
+        - type: button
+          entity: light.sw_spal
+          name: Spalnia
+
+    - type: horizontal-stack
+      cards:
+        - type: entity-button
+          entity: input_button.but_vyl
+          name: Svitlo vulytsia
+          tap_action:
+            action: call-service
+            service: input_button.press
+            service_data:
+              entity_id: input_button.but_vyl
+        - type: button
+          entity: switch.sw_vital_vyl
+          name: Vulytsia iz vitalni
+        - type: button
+          entity: switch.sw_spal_vyl
+          name: Vulytsia iz spalni
+        - type: light
+          entity: light.lamp_vyl1_vital
+          name: Lamp vulytsia1 vkhid
+        - type: light
+          entity: light.lamp_vyl2_spal
+          name: Lamp vulytsia2 spal
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Shche peremykachi**    
+          
+    - type: horizontal-stack
+      cards:
+        - type: button
+          entity: switch.sw_kor1_vchid
+          name: Korydor1 vkhid
+        - type: button
+          entity: switch.sw_kor2
+          name: Korydor2
+        - type: button
+          entity: switch.sw_kor3_komora
+          name: Korydor3 komora
+
+    - type: horizontal-stack
+      cards:
+        - type: button
+          entity: switch.sw_vanna_left
+          name: Vanna svitlo
+        - type: button
+          entity: switch.sw_vanna_right
+          name: Vanna vent
+        - type: button
+          entity: switch.sonoff_1001078db6
+          name: Vanna umyv
+
+    - type: horizontal-stack
+      cards:
+        - type: button
+          entity: switch.sw_tualet_left
+          name: Tualet svitlo
+        - type: button
+          entity: switch.sw_tualet_right
+          name: Tualet vent
+
+    - type: horizontal-stack
+      cards:
+        - type: button
+          entity: switch.socket1_ditach
+          name: Perenos roz dytiach
+        - type: button
+          entity: switch.socket2_orange
+          name: Perenos roz orange
+        - type: button
+          entity: switch.socket3_blue_moroz
+          name: Perenos roz moroz
+        - type: light
+          entity: light.rgb_light_vital
+          name: RGB lenta vital

@@ -1,0 +1,187 @@
+- alias: sw_on_light_on_motion_van
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_vanna
+     to: 'on'
+  condition:
+   - condition: time
+     after: '06:30:00'
+     before: '22:00:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_off_van
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_vanna
+    data_template:
+      brightness_pct: 100
+  - service: switch.turn_on
+    entity_id: switch.sonoff_1001078db6
+
+
+- alias: sw_on_light_on_motion_low_van
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_vanna
+     to: 'on'
+  condition:
+   - condition: time
+     after: '22:00:00'
+     before: '06:30:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_off_van
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_vanna
+    data_template:
+      brightness_pct: 15
+
+
+- alias: sw_on_light_on_click_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: double
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_vanna
+    data_template:
+      brightness_pct: 30
+  - service: timer.cancel
+    data:
+      entity_id: timer.vanna_timer_svitlo
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_van
+
+- alias: sw_on_light_on_click_switch_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vanna/action
+     payload: single_left
+  condition:
+   - condition: state
+     entity_id: light.lamp_vanna
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_vanna
+    data_template:
+      brightness_pct: 100
+  - service: timer.cancel
+    data:
+      entity_id: timer.vanna_timer_svitlo
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_van
+
+
+- alias: sw_off_light_on_click_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vanna/action
+     payload: single_left
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: single
+  condition:
+   - condition: state
+     entity_id: light.lamp_vanna
+     state: 'on'
+  action:
+  - service: light.turn_off
+    entity_id: light.lamp_vanna
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1001078db6
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_van
+  - service: timer.start
+    data:
+      entity_id: timer.vanna_timer_svitlo
+
+
+- alias: sw_on_sonoff_on_click_switch_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vanna/action
+     payload: double_left
+  condition:
+   - condition: state
+     entity_id: switch.sonoff_1001078db6
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sonoff_1001078db6
+
+
+- alias: sw_off_sonoff_on_click_switch_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vanna/action
+     payload: double_left
+  condition:
+   - condition: state
+     entity_id: switch.sonoff_1001078db6
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1001078db6
+
+
+- alias: sw_off_light_in_10_mins_van
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_vanna
+    to: 'on' 
+    for:
+      minutes: 2
+  condition:
+  - condition: state
+    entity_id: light.lamp_vanna
+    state: 'on'
+  action:
+  - service: light.turn_off
+    entity_id: light.lamp_vanna
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1001078db6
+
+
+- alias: sw_off_umiv_light_in_10_mins_van
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_umiv_vanna
+    to: 'on' 
+    for:
+      minutes: 5
+  condition:
+  - condition: state
+    entity_id: switch.sonoff_1001078db6
+    state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1001078db6
+
+
+- alias: sw_off_timer_van
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.vanna_timer_svitlo
+  action:
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_van
+
+
+
+

@@ -1,0 +1,193 @@
+- alias: sw_on_light_on_motion_kor
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_koridor
+     to: 'on'
+  condition:
+   - condition: time
+     after: '07:07:00'
+     before: '22:00:00'
+   - condition: state
+     entity_id: binary_sensor.light_during_day
+     state: 'off'
+   - condition: state
+     entity_id: input_boolean.light_auto_off_kor
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_kor1
+    data_template:
+      brightness_pct: 100
+  - service: light.turn_on
+    entity_id: light.lamp_kor2
+    data_template:
+      brightness_pct: 100
+
+
+#- alias: sw_on_light_on_motion_kor2
+#  initial_state: true
+#  trigger:
+#   - platform: state
+#     entity_id: binary_sensor.motion_no_light_koridor
+#     to: 'on'
+#  condition:
+#   - condition: time
+#     after: '07:07:00'
+#     before: '21:15:00'
+#   - condition: state
+#     entity_id: binary_sensor.light_during_day
+#     state: 'on'
+#   - condition: state
+#     entity_id: input_boolean.light_auto_off_kor
+#     state: 'off'
+#  action:
+#  - service: light.turn_on
+#    entity_id: light.lamp_kor1
+#    data_template:
+#      brightness_pct: 100
+#  - service: light.turn_on
+#    entity_id: light.lamp_kor2
+#    data_template:
+#      brightness_pct: 100
+
+
+
+- alias: sw_on_light_on_motion_low_kor
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_koridor
+     to: 'on'
+  condition:
+   - condition: time
+     after: '22:00:00'
+     before: '22:20:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_off_kor
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_kor1
+    data_template:
+      brightness_pct: 15
+#  - service: light.turn_on
+#    entity_id: light.lamp_kor2
+#    data_template:
+#      brightness_pct: 15
+
+- alias: sw_on_light_on_click_kor
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: double
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_kor1
+    data_template:
+      brightness_pct: 30
+  - service: light.turn_on
+    entity_id: light.lamp_kor2
+    data_template:
+      brightness_pct: 30
+  - service: timer.cancel
+    data:
+      entity_id: timer.koridor_timer
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_kor
+
+- alias: sw_on_light_on_click_switch_kor
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kor1_vchid/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kor2/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kor3_komora/action
+     payload: single
+  condition:
+   - condition: state
+     entity_id: light.lamp_kor1
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_kor1
+    data_template:
+      brightness_pct: 100
+  - service: light.turn_on
+    entity_id: light.lamp_kor2
+    data_template:
+      brightness_pct: 100
+  - service: timer.cancel
+    data:
+      entity_id: timer.koridor_timer
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_kor
+
+- alias: sw_off_light_on_click_kor
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kor1_vchid/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kor2/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kor3_komora/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: single
+  condition:
+   - condition: state
+     entity_id: light.lamp_kor1
+     state: 'on'
+  action:
+  - service: light.turn_off
+    entity_id: light.lamp_kor1
+  - service: light.turn_off
+    entity_id: light.lamp_kor2
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_kor
+  - service: timer.start
+    data:
+      entity_id: timer.koridor_timer
+
+
+
+- alias: sw_off_light_in_10_mins_kor
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.no_motion_light_koridor
+      to: 'on' 
+      for:
+        minutes: 1
+  action:
+  - service: light.turn_off
+    entity_id: light.lamp_kor1
+  - service: light.turn_off
+    entity_id: light.lamp_kor2
+    
+- alias: sw_off_timer_kor
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.koridor_timer
+  action:
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_kor
+
+
+
+
+

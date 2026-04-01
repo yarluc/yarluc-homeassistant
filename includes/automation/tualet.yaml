@@ -1,0 +1,139 @@
+- alias: sw_on_light_on_motion_tua
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_tualet
+     to: 'on'
+  condition:
+   - condition: time
+     after: '07:30:00'
+     before: '22:00:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_off_tua
+     state: 'off'
+  action:
+   - service: light.turn_on
+     entity_id: light.lamp_tual
+     data_template:
+       brightness_pct: 100
+
+
+- alias: sw_on_light_on_motion_low_tua
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_tualet
+     to: 'on'
+  condition:
+   - condition: time
+     after: '22:00:00'
+     before: '07:30:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_off_tua
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_tual
+    data_template:
+      brightness_pct: 15
+
+
+
+
+- alias: sw_on_light_on_click_tua
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: double
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_tual
+    data_template:
+      brightness_pct: 30
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_svitlo
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_tua
+
+
+- alias: sw_on_light_on_click_switch_tua
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_tualet/action
+     payload: single_left
+  condition:
+   - condition: state
+     entity_id: light.lamp_tual
+     state: 'off'
+  action:
+  - service: light.turn_on
+    entity_id: light.lamp_tual
+    data_template:
+      brightness_pct: 100
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_svitlo
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_tua
+
+
+- alias: sw_off_light_on_click_tua
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_tualet/action
+     payload: single_left
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: single
+  condition:
+   - condition: state
+     entity_id: light.lamp_tual
+     state: 'on'
+  action:
+  - service: light.turn_off
+    entity_id: light.lamp_tual
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_tua
+  - service: timer.start
+    data:
+      entity_id: timer.tualet_timer_svitlo
+
+
+
+
+- alias: sw_off_light_in_10_mins_tua
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_tualet
+    to: 'on' 
+    for:
+      minutes: 1
+  condition:
+  - condition: state
+    entity_id: light.lamp_tual
+    state: 'on'
+  action:
+  - service: light.turn_off
+    entity_id: light.lamp_tual
+
+
+- alias: sw_off_timer_tua
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.tualet_timer_svitlo
+  action:
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_tua
+    
+    
+

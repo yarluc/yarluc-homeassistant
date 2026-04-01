@@ -1,0 +1,152 @@
+title: Ruch
+icon: mdi:run-fast
+
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **De je abo nemaje rukhu** 
+
+
+    - type: vertical-stack
+      cards:
+        - type: glance
+          entities:
+            - entity: binary_sensor.super_motion
+              name: Ves dim
+            - entity: binary_sensor.super_tual_motion
+              name: Tual
+            - entity:  binary_sensor.super_vanna_motion
+              name: Vanna
+            - entity: binary_sensor.super_koridor_motion
+              name: Koridor
+            - entity: binary_sensor.dat_ruch_kuchnya_occupancy
+              name: Kukhnia
+            - entity: binary_sensor.dat_ruch_vital_occupancy
+              name: Vital
+            - entity: binary_sensor.dat_ruch_ditach_occupancy
+              name: Dytiacha
+            - entity: binary_sensor.dat_ruch_spal_occupancy
+              name: Spalnia
+            - entity: binary_sensor.dat_ruch_komora_occupancy
+              name: Komora
+            - entity: binary_sensor.dat_ruch_pidjzd_occupancy
+              name: Pidizd
+
+        - type: glance
+          entities:
+            - entity: binary_sensor.dat_ruch_tual1_occupancy
+              name: Tual1
+            - entity: binary_sensor.dat_ruch_tual2_occupancy
+              name: Tual2
+            - entity:  binary_sensor.dat_ruch_vanna1_occupancy
+              name: Vanna1
+            - entity:  binary_sensor.dat_ruch_vanna2_occupancy
+              name: Vanna2 dveri
+            - entity: binary_sensor.dat_ruch_kor1_occupancy
+              name: Kor1
+            - entity: binary_sensor.dat_ruch_kor2_occupancy
+              name: Kor2
+
+
+
+    - type: markdown
+      content: >
+         **Koly buv ostannii rukh** 
+
+    - type: horizontal-stack
+      cards:             
+        - type: entities
+          show_header_toggle: false
+          entities:
+            - entity: var.move_last_time_all_house
+            - entity: var.move_last_time_sup_tual
+            - entity: var.move_last_time_sup_van
+            - entity: var.move_last_time_sup_kor
+            - entity: var.move_last_time_kuch
+            - entity: var.move_last_time_vital
+            - entity: var.move_last_time_ditach
+            - entity: var.move_last_time_spal
+            - entity: var.move_last_time_komora
+            - entity: var.move_last_time_pidjzd
+            - entity: var.move_last_time_tual1
+            - entity: var.move_last_time_tual2
+            - entity: var.move_last_time_van
+            - entity: var.move_last_time_van2
+            - entity: var.move_last_time_kor
+            - entity: var.move_last_time_kor2
+
+
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Vidkryti dveri**    
+          
+    - type: horizontal-stack
+      cards:
+        - type: glance
+          entities:
+            - entity: binary_sensor.ds_vkhid_contact
+              name: Dveri vkhid
+            - entity: binary_sensor.ds_tual_contact
+              name: Dveri tualet
+            - entity: binary_sensor.ds_spal_vyl_contact
+              name: Dveri spal vul
+            - entity: binary_sensor.ds_vital_vyl_contact
+              name: Dveri vital vul
+
+
+    - type: markdown
+      content: >
+         **Svitlo bez rukhu**    
+          
+    - type: horizontal-stack
+      cards:
+        - type: glance
+          entities:
+            - entity: binary_sensor.no_motion_light_tualet
+              name: Tual
+            - entity:  binary_sensor.no_motion_light_vanna
+              name: Vanna
+            - entity:  binary_sensor.no_motion_light_umiv_vanna
+              name: Vanna umiv
+            - entity: binary_sensor.no_motion_light_koridor
+              name: Koridor
+            - entity: binary_sensor.no_motion_light_kuchnya_up
+              name: Kukhnia verkh
+            - entity: binary_sensor.no_motion_light_kuchnya_down
+              name: Kukhnia nyz
+            - entity: binary_sensor.no_motion_light_komora
+              name: Komora
+            - entity: binary_sensor.no_motion_light_vital
+              name: Vitalnia
+            - entity: binary_sensor.no_motion_light_ditach
+              name: Dytiacha
+            - entity: binary_sensor.no_motion_light_spal
+              name: Spalnia
+
+
+    - type: markdown
+      content: >
+         **Rukh bez svitla**    
+          
+    - type: horizontal-stack
+      cards:
+        - type: glance
+          entities:
+            - entity: binary_sensor.motion_no_light_tualet
+              name: Tual
+            - entity:  binary_sensor.motion_no_light_vanna
+              name: Vanna
+            - entity: binary_sensor.motion_no_light_koridor
+              name: Koridor
+            - entity: binary_sensor.motion_no_light_kuchnya_up
+              name: Kukhnia verkh
+            - entity: binary_sensor.motion_no_light_kuchnya_down
+              name: Kukhnia nyz
+            - entity: binary_sensor.motion_no_light_komora
+              name: Komora

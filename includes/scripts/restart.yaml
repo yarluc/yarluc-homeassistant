@@ -1,0 +1,4 @@
+restart_ha:
+  alias: "Перезапустити Home Assistant"
+  sequence:
+    - service: homeassistant.restart

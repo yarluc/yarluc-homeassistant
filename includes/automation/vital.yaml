@@ -1,0 +1,202 @@
+- alias: sw_off_light_in_10_mins_vital
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_vital
+    to: 'on' 
+    for:
+      minutes: 40
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vitalnya_left
+  - service: switch.turn_off
+    entity_id: switch.sw_vitalnya_right
+
+- alias: Play Door Music enterence
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_vkhid_contact
+      to: 'on'
+  condition:
+    - condition: state
+      entity_id: input_boolean.door_music_cooldown
+      state: 'off'
+  variables:
+    current_hour: "{{ now().hour }}"
+  action:
+    - choose:
+        - conditions:
+            - condition: time
+              after: '22:00:00'
+              before: '07:00:00'
+          sequence:
+            - service: media_player.volume_set
+              data:
+                entity_id: media_player.nestmini9624
+                volume_level: 0.5
+            - service: media_player.play_media
+              target:
+                entity_id: media_player.nestmini9624
+              data:
+                media_content_id: "media-source://media_source/local/door.mp3"
+                media_content_type: "audio/mpeg"
+      default:
+        - service: media_player.volume_set
+          data:
+            entity_id: media_player.nestmini9624
+            volume_level: 1.0
+        - service: media_player.play_media
+          target:
+            entity_id: media_player.nestmini9624
+          data:
+            media_content_id: "media-source://media_source/local/door.mp3"
+            media_content_type: "audio/mpeg"
+    - delay:
+        seconds: 20
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.door_music_cooldown
+  mode: single
+
+- alias: Play Reminder Music
+  trigger:
+    - platform: time
+      at: input_datetime.reminder_time
+  condition:
+    - condition: template
+      value_template: >
+        {{ states('input_datetime.reminder_time') != '00:00:00' }}
+  action:
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.nestmini9624
+      data:
+        media_content_id: "media-source://media_source/local/ukulele.mp3"
+        media_content_type: "audio/mpeg"
+    - service: input_datetime.set_datetime
+      target:
+        entity_id: input_datetime.reminder_time
+      data:
+        time: "00:00:00"
+  mode: single
+
+#- alias: Play Akim Music at 21
+#  trigger:
+#    - platform: time
+#      at: '21:00:00'
+#  action:
+#    - service: media_player.play_media
+#      target:
+#        entity_id: media_player.nestmini9624
+#      data:
+#        media_content_id: "media-source://media_source/local/akim.mp3"
+#        media_content_type: "audio/mpeg"
+#  mode: single
+
+- alias: Play Artem Music at 21
+  trigger:
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 0 and now().strftime('%H:%M') == '17:51' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 1 and now().strftime('%H:%M') == '16:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 1 and now().strftime('%H:%M') == '18:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 2 and now().strftime('%H:%M') == '17:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 3 and now().strftime('%H:%M') == '16:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 4 and now().strftime('%H:%M') == '16:50' }}
+  action:
+    - service: media_player.volume_set
+      target:
+        entity_id: media_player.nestmini9624
+      data:
+        volume_level: 1.0
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.nestmini9624
+      data:
+        media_content_id: "media-source://media_source/local/Artem.mp3"
+        media_content_type: "audio/mpeg"
+  mode: single
+
+#- alias: Play Artem fiz Music
+#  trigger:
+#    - platform: time
+#      at: "12:00:00"
+#  action:
+#    - service: media_player.volume_set
+#      target:
+#        entity_id: media_player.nestmini9624
+#      data:
+#        volume_level: 1.0
+#    - service: media_player.play_media
+#      target:
+#        entity_id: media_player.nestmini9624
+#      data:
+#        media_content_id: "media-source://media_source/local/Artem-fiz.mp3"
+#        media_content_type: "audio/mpeg"
+#  mode: single
+
+- alias: Play Nazar Music at 21
+  trigger:
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 0 and now().strftime('%H:%M') == '15:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 0 and now().strftime('%H:%M') == '17:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 1 and now().strftime('%H:%M') == '17:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 2 and now().strftime('%H:%M') == '17:51' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 3 and now().strftime('%H:%M') == '17:50' }}
+  - platform: template
+    value_template: >
+      {{ now().weekday() == 4 and now().strftime('%H:%M') == '16:51' }}
+  action:
+    - service: media_player.volume_set
+      target:
+        entity_id: media_player.nestmini9624
+      data:
+        volume_level: 1.0
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.nestmini9624
+      data:
+        media_content_id: "media-source://media_source/local/Nazar.mp3"
+        media_content_type: "audio/mpeg"
+  mode: single
+
+- alias: Play Water alarm
+  trigger:
+    - platform: time_pattern
+      minutes: "/5"
+    - platform: state
+      entity_id: binary_sensor.water_kuch1_water_leak
+      to: 'on'
+  condition:
+   - condition: state
+     entity_id: binary_sensor.water_kuch1_water_leak
+     state: 'on'
+  action:
+    - service: script.turn_on
+      entity_id: 
+         - script.water_report
+    - service: media_player.play_media
+      target:
+        entity_id: media_player.nestmini9624
+      data:
+        media_content_id: "media-source://media_source/local/alarm.mp3"
+        media_content_type: "audio/mpeg"
+  mode: single

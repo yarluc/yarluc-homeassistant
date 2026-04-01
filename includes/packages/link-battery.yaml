@@ -1,0 +1,249 @@
+link_battery:
+
+    script:
+
+      link_report:
+        alias: Звіт про недоступні пристрої
+        sequence:
+         - service: notify.send_message
+           data:
+             entity_id: notify.telegram_bot_1342277784_598590244
+             message: >
+                 {{"\U0001F4C9"}} Якість звязку з пристроями
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_tual1_linkquality') }} Датчик руху туалет1 рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_tual2_linkquality') }} Датчик руху туалет2 рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_vanna1_linkquality') }} Датчик руху ванна1 рів сигн
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_vanna2_linkquality') }} Датчик руху ванна2 двері рів сигн
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_kor1_linkquality') }} Датчик руху коридор1 рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_kor2_linkquality') }} Датчик руху коридор2 рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_kuchnya_linkquality') }} Датчик руху кухня рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_komora_linkquality') }} Датчик руху комора рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_vital_linkquality') }} Датчик руху вітал рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_ditach_linkquality') }} Датчик руху дитяча рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_spal_linkquality') }} Датчик руху спальня рів сигн 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_pidjzd_linkquality') }} Датчик руху під'їзд рів сигн 
+                 {{"\U000023FA"}} {{ states('sensor.repeater1_linkquality') }} Репітер 1 рів сигн
+                 {{"\U000023FA"}} {{ states('sensor.Knopka1_linkquality') }} Кнопка 1 рів сигн
+                 {{"\U000023FA"}} {{ states('sensor.knopka2_linkquality') }} Кнопка 2 рів сигн 
+                 {{"\U000023FA"}} {{ states('sensor.knopka_3_vana_linkquality') }} Кнопка 3 рів сигн 
+                 {{"\U000023FA"}} {{ states('sensor.sknopka_vital_na4_linkquality') }} Кнопка 4 рів сигн 
+                 {{"\U000023FA"}} {{ states('sensor.Knopka5_dit_linkquality') }} Кнопка 5 дит рів сигн 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_vkhid_linkquality') }} Датчик відкриття двері вхід 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_tual_linkquality') }} Датчик відкриття двері туалет 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_spal_vyl_linkquality') }} Датчик відкриття двері вул спал 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_vital_vyl_linkquality') }} Датчик відкриття двері вул віт 
+                 {{"\U0001F506"}} {{ states('sensor.term_vital3_linkquality') }} Терморегулятор вітальня рів сигн 
+                 {{"\U0001F506"}} {{ states('sensor.term_spal3_linkquality') }} Терморегулятор спальня рів сигн 
+                 {{"\U0001F506"}} {{ states('sensor.term_ditach3_linkquality') }} Терморегулятор дитяча рів сигн 
+                 {{"\U0001F506"}} {{ states('sensor.term_vanna3_linkquality') }} Терморегулятор ванна рів сигн 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_vyl_linkquality') }} Датчик темп вулиця рів сигн 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_vanna_linkquality') }} Датчик темп ванна рів сигн 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_vital_linkquality') }} Датчик темп вітальня рів сигн 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_ditach_linkquality') }} Датчик темп дитяча рів сигн 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_spal_linkquality') }} Датчик темп спальня рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_kor1_vchid_linkquality') }} Перемик коридор1 рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_kor2_linkquality') }} Перемик коридор2 рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_kor3_komora_linkquality') }} Перемик коридор3 рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_up_kuchnya_linkquality') }} Перемик кухня рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_kuchnya_linkquality') }} Перемик кухня2 рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_vitalnya_linkquality') }} Перемик вітальня рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_vital_vyl_linkquality') }} Перемик вулиця вітал рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_dityacha_linkquality') }} Перемик дитяча рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_komora_linkquality') }} Перемик комора рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_tualet_linkquality') }} Перемик туалет рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_vanna_linkquality') }} Перемик ванна рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_spal_linkquality') }} Перемик спальня рів сигн 
+                 {{"\U0001F39B"}} {{ states('sensor.sw_spal_vyl_linkquality') }} Перемик вулиця спал рів сигн
+                 {{"\U0001F39B"}} {{ states('sensor.rgb_light_vital_linkquality') }} RGB вітал рів сигн
+                 {{"\U0001F39B"}} {{ states('sensor.socket1_ditach_linkquality') }} Розетка дитяч рів сигн
+                 {{"\U0001F39B"}} {{ states('sensor.socket2_orange_linkquality') }} Розетка оранж рів сигн
+                 {{"\U0001F39B"}} {{ states('sensor.socket3_blue_moroz_linkquality') }} Розетка морозилка рів сигн
+                 {{"\U0001F39B"}} {{ states('sensor.water_kuch1_linkquality') }} Датч протечки1 рів сигн
+                 {{"\U0001F39B"}} {{ states('sensor.dat_rain1_linkquality') }} Датч дощу
+                 {{"\U0001F39B"}} {{ states('sensor.zahrada1_linkquality') }} Полив на заграде
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_tual_linkquality') }} Ламп Ikea туалет рів сигн 
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_vanna_linkquality') }} Ламп Ikea ванна рів сигн 
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_kor1_linkquality') }} Ламп Ikea кор1 вхід рів сигн 
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_kor2_linkquality') }} Ламп Ikea кор2 рів сигн 
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_komora_linkquality') }} Ламп комора
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_vyl1_vital_linkquality') }} Ламп Ikea вул вітал рів сигн 
+                 {{"\U0001F4A1"}} {{ states('sensor.lamp_vyl2_spal_linkquality') }} Ламп Ikea вул спал рів сигн 
+
+      battery_report:
+        alias: Звіт про малий заряд батареї
+        sequence:
+         - service: notify.send_message
+           data:
+             entity_id: notify.telegram_bot_1342277784_598590244
+             message: >
+                 {{"\U0001F4C9"}} Рівень заряду батареї
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_tual1_battery') }} Датчик руху туалет1 рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_tual2_battery') }} Датчик руху туалет2 рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_vanna1_battery') }} Датчик руху ванна1 рів бат
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_vanna2_battery') }} Датчик руху ванна2 двері рів бат
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_kor1_battery') }} Датчик руху коридор1 рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_kor2_battery') }} Датчик руху коридор2 рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_kuchnya_battery') }} Датчик руху кухня рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_komora_battery') }} Датчик руху комора рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_vital_battery') }} Датчик руху вітальня рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_ditach_battery') }} Датчик руху дитяча рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_spal_battery') }} Датчик руху спальня рів бат 
+                 {{"\U0001F4F8"}} {{ states('sensor.dat_ruch_pidjzd_battery') }} Датчик руху під'їзд рів бат 
+                 {{"\U000023FA"}} {{ states('sensor.sw_kuchnya_battery') }} Перемик кухня2 рів бат 
+                 {{"\U000023FA"}} {{ states('sensor.Knopka1_battery') }} Кнопка 1 рів бат 
+                 {{"\U000023FA"}} {{ states('sensor.knopka2_battery') }} Кнопка 2 рів бат 
+                 {{"\U000023FA"}} {{ states('sensor.knopka_3_vana_battery') }} Кнопка 3 рів бат 
+                 {{"\U000023FA"}} {{ states('sensor.sknopka_vital_na4_battery') }} Кнопка 4 рів бат 
+                 {{"\U000023FA"}} {{ states('sensor.Knopka5_dit_battery') }} Кнопка 4 рів бат 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_vkhid_battery') }} Датчик відк двері вхід рів бат 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_tual_battery') }} Датчик відк двері туалет рів бат 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_spal_vyl_battery') }} Датчик відк двері вул спал рів бат 
+                 {{"\U0001F6AA"}} {{ states('sensor.ds_vital_vyl_battery') }} Датчик відк двері вул віт рів бат
+                 {{"\U0001F6AA"}} {{ states('sensor.water_kuch1_battery') }} Датчик протечки1 рів бат
+                 {{"\U0001F6AA"}} {{ states('sensor.dat_rain1_battery') }} Датчик дощу
+                 {{"\U0001F506"}} {{ states('binary_sensor.term_vital3_battery_low') }} Терморег вітальня рів бат 
+                 {{"\U0001F506"}} {{ states('binary_sensor.term_spal3_battery_low') }} Терморег спальня рів бат 
+                 {{"\U0001F506"}} {{ states('binary_sensor.term_ditach3_battery_low') }} Терморег дитяча рів бат 
+                 {{"\U0001F506"}} {{ states('binary_sensor.term_vanna3_battery_low') }} Терморег ванна2 рів бат 
+                 {{"\U0001F506"}} {{ states('binary_sensor.dat_rain1_battery_low') }} Датчик дощу
+                 {{"\U0001F506"}} {{ states('sensor.zahrada1_battery') }} Полив на заграде
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_vyl_battery') }} Датчик темп вулиця рів бат 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_vanna_battery') }} Датчик темп ванна рів бат 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_vital_battery') }} Датчик темп вітальня рів бат 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_ditach_battery') }} Датчик темп дитяча рів бат 
+                 {{"\U0001F505"}} {{ states('sensor.dat_temp_spal_battery') }} Датчик темп спальня рів бат 
+
+      moroz_report:
+        alias: Звіт про стан морозілки
+        sequence:
+         - service: notify.send_message
+           data:
+             entity_id: notify.telegram_bot_1342277784_598590244
+             message: >
+                 {{"\U0001F4F8"}} {{ states('binary_sensor.unavailable_moroz') }} проблема з розеткою морозілки (on = проблема)
+
+
+
+    automation:   
+    
+        - id: link звіт
+          alias: send_link_report
+          initial_state: true
+          trigger:   
+             - platform: time
+               at: "06:02:00"
+             - platform: time
+               at: "10:02:00"
+             - platform: time
+               at: "11:02:00"
+             - platform: time
+               at: "15:02:00"
+             - platform: time
+               at: "19:02:00"
+             - platform: time
+               at: "20:02:00"
+             - platform: time
+               at: "21:02:00"
+          condition:
+             - condition: state
+               entity_id: binary_sensor.unavailable_link_all
+               state: 'on'
+          action:          
+             - service: script.turn_on
+               entity_id: script.link_report
+               
+               
+        - id: Запит на link звіт            
+          alias: send_link_report
+          initial_state: true
+          trigger:
+          - platform: event
+            event_type: telegram_command
+            event_data:
+              command: '/link'
+          action:
+           - service: script.turn_on
+             entity_id: 
+                - script.link_report
+
+
+        - id: battery звіт
+          alias: send_battery_report
+          initial_state: true
+          trigger:   
+             - platform: time
+               at: "06:03:00"
+             - platform: time
+               at: "10:03:00"
+             - platform: time
+               at: "11:03:00"
+             - platform: time
+               at: "15:03:00"
+             - platform: time
+               at: "19:03:00"
+             - platform: time
+               at: "20:03:00"
+             - platform: time
+               at: "21:03:00"
+          condition:
+             - condition: state
+               entity_id: binary_sensor.unavailable_battery_all
+               state: 'on'
+          action:          
+             - service: script.turn_on
+               entity_id: script.battery_report
+               
+               
+        - id: Запит на battery звіт            
+          alias: send_battery_report
+          initial_state: true
+          trigger:
+          - platform: event
+            event_type: telegram_command
+            event_data:
+              command: '/battery'
+          action:
+           - service: script.turn_on
+             entity_id: 
+                - script.battery_report
+
+
+        - id: moroz звіт
+          alias: send_moroz_report
+          initial_state: true
+          trigger:   
+             - platform: time
+               at: "08:05:00"
+             - platform: time
+               at: "10:05:00"
+             - platform: time
+               at: "11:05:00"
+             - platform: time
+               at: "15:05:00"
+             - platform: time
+               at: "19:05:00"
+             - platform: time
+               at: "20:05:00"
+             - platform: time
+               at: "21:05:00"
+          condition:
+             - condition: state
+               entity_id: binary_sensor.unavailable_moroz
+               state: 'on'
+          action:          
+             - service: script.turn_on
+               entity_id: script.moroz_report
+               
+               
+        - id: Запит на moroz звіт            
+          alias: send_moroz_report
+          initial_state: true
+          trigger:
+          - platform: event
+            event_type: telegram_command
+            event_data:
+              command: '/moroz'
+          action:
+           - service: script.turn_on
+             entity_id: 
+                - script.moroz_report

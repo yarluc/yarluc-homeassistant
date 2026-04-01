@@ -1,0 +1,6 @@
+  - platform: tod
+    name: light_during_day
+    after: sunrise
+    after_offset: '03:00'
+    before: sunset
+    before_offset: '-03:00'

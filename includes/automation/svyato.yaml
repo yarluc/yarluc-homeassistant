@@ -1,0 +1,71 @@
+- alias: sw_on_yalinka
+  trigger:
+  - at: '16:30'
+    platform: time
+  - at: '17:00'
+    platform: time
+  - at: '17:30'
+    platform: time
+  - at: '18:00'
+    platform: time
+  condition:
+    - condition: or
+      conditions:
+        - condition: state
+          entity_id: "device_tracker.pixel_6_78"
+          state: "home"
+        - condition: state
+          entity_id: "device_tracker.pixel_nazar"
+          state: "home"
+        - condition: state
+          entity_id: "device_tracker.pixel_artem"
+          state: "home"
+  action:
+  - service: switch.turn_on
+    entity_id: switch.socket1_ditach
+  - service: switch.turn_on
+    entity_id: switch.socket2_orange
+
+
+- alias: sw_off_yalinka_on_time
+  trigger:
+  - at: '22:00'
+    platform: time
+  action:
+  - service: switch.turn_off
+    entity_id: switch.socket1_ditach
+  - service: switch.turn_off
+    entity_id: switch.socket2_orange
+
+- alias: sw_off_yalinka2_no_move
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_ditach_occupancy
+    to: 'off' 
+    for:
+      minutes: 40
+  - platform: state
+    entity_id: binary_sensor.super_motion
+    to: 'off' 
+    for:
+      minutes: 30
+  action:
+  - service: switch.turn_off
+    entity_id: switch.socket1_ditach
+
+- alias: sw_off_yalinka_no_move
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_vital_occupancy
+    to: 'off' 
+    for:
+      minutes: 40
+  - platform: state
+    entity_id: binary_sensor.super_motion
+    to: 'off' 
+    for:
+      minutes: 30
+  action:
+  - service: switch.turn_off
+    entity_id: switch.socket2_orange
+

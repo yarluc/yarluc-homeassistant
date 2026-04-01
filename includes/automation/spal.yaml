@@ -1,0 +1,20 @@
+- alias: sw_off_light_in_10_mins_spal
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_spal
+    to: 'on' 
+    for:
+      minutes: 30
+  action:
+  - service: light.toggle
+    entity_id: light.sw_spal
+
+- alias: sw_togg_light_on_long_click_spal
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/knopka1/action
+     payload: hold
+  action:
+  - service: light.toggle
+    entity_id: light.sw_spal

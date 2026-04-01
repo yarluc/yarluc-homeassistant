@@ -1,0 +1,284 @@
+scene_light:
+
+    scene:
+
+      - name: off_light
+        entities:
+           light.rgb_light_vital: off
+
+      - name: on_light
+        entities:
+           light.rgb_light_vital: on
+           
+      - name: fourth
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               brightness: 63
+               
+      - name: half
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               brightness: 126
+               
+      - name: three_quarters
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               brightness: 189
+               
+      - name: full
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               brightness: 254
+               
+      - name: warm
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               color_temp: 370                
+               
+      - name: medium
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               color_temp: 310
+
+      - name: cold
+        entities:
+           light.rgb_light_vital:
+               state: "on"
+               color_temp: 250
+
+      - name: red_brea
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [254, 32, 32]
+              effect: breathe
+
+      - name: red_norm
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [254, 32, 32]
+              effect: stop_effect
+
+      - name: green_brea
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [153, 208, 44]
+              effect: breathe
+
+      - name: green_norm
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [153, 208, 44]
+              effect: stop_effect
+
+      - name: blue_brea
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [169, 153, 255]
+              effect: breathe
+
+      - name: blue_norm
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [169, 153, 255]
+              effect: stop_effect
+
+      - name: vio_brea
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [102, 51, 153]
+              effect: breathe
+
+      - name: vio_norm
+        entities:
+           light.rgb_light_vital:
+              state: "on"
+              rgb_color: [102, 51, 153]
+              effect: stop_effect
+
+
+
+
+    input_select:               
+               
+      brightness_mode:
+        name: brightness
+        options:
+          - fourth
+          - half
+          - three_quarters
+          - full
+        initial: three_quarters
+        icon: mdi:brightness-percent               
+               
+               
+      color_temp_mode:
+        name: color_temp
+        options:
+          - warm
+          - medium
+          - cold
+        initial: medium
+        icon: mdi:theme-light-dark               
+               
+      rgb_mode:
+        name: color_temp
+        options:
+          - red_brea
+          - red_norm
+          - green_brea
+          - green_norm
+          - blue_brea
+          - blue_norm
+          - vio_brea
+          - vio_norm
+        initial: green_norm
+        icon: mdi:television-ambient-light
+
+
+
+
+    automation:               
+               
+               
+    - id: Смена сцен
+      alias: change_scene
+      initial_state: true
+      trigger:
+        - platform: state
+          entity_id: input_select.brightness_mode
+        - platform: state
+          entity_id: input_select.color_temp_mode
+        - platform: state
+          entity_id: input_select.rgb_mode          
+      action:
+        - service: scene.turn_on
+          data_template:
+            entity_id: scene.{{trigger.to_state.state}}
+
+
+
+    - id: Vkl red
+      alias: rgb_auto_red
+      initial_state: true
+      trigger:
+        - platform: state
+          entity_id: binary_sensor.motion_no_light_koridor
+          to: 'on'
+      condition:
+        - condition: state
+          entity_id: input_boolean.rgb_auto_on_vital
+          state: 'on'
+        - condition: time
+          after: '07:15:00'
+          before: '22:00:00'
+      action:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.red_norm
+        - delay: "00:00:10"
+        - service: scene.turn_on
+          target:
+            entity_id: scene.off_light
+
+
+    - id: Vkl green pidjzd
+      alias: rgb_auto_green_pidjzd
+      initial_state: true
+      trigger:
+        - platform: state
+          entity_id: binary_sensor.dat_ruch_pidjzd_occupancy
+          to: 'on'
+      condition:
+        - condition: state
+          entity_id: input_boolean.rgb_auto_on_vital
+          state: 'on'
+        - condition: or
+          conditions:
+            - condition: state
+              entity_id: binary_sensor.super_at_home
+              state: 'off'
+        - condition: time
+          after: '07:15:00'
+          before: '22:00:00'
+      action:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.green_norm
+        - delay: "00:00:10"
+        - service: scene.turn_on
+          target:
+            entity_id: scene.off_light
+
+
+    - id: Vkl vio
+      alias: rgb_auto_vio
+      initial_state: true
+      trigger:
+        - platform: state
+          entity_id: binary_sensor.ds_spal_vyl_contact
+          to: 'on'
+        - platform: state
+          entity_id: binary_sensor.ds_vital_vyl_contact
+          to: 'on'
+      condition:
+        - condition: state
+          entity_id: input_boolean.rgb_auto_on_vital
+          state: 'on'
+        - condition: time
+          after: '07:15:00'
+          before: '22:00:00'
+      action:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.vio_brea
+        - delay: "00:00:10"
+        - service: scene.turn_on
+          target:
+            entity_id: scene.off_light
+
+
+
+
+    - id: Vkl green
+      alias: rgb_auto_green
+      initial_state: true
+      trigger:
+        - platform: state
+          entity_id: binary_sensor.ds_spal_vyl_contact
+          to: 'off'
+        - platform: state
+          entity_id: binary_sensor.ds_vital_vyl_contact
+          to: 'off'
+      condition:
+        - condition: state
+          entity_id: input_boolean.rgb_auto_on_vital
+          state: 'on'
+        - condition: time
+          after: '07:15:00'
+          before: '22:00:00'
+      action:
+        - service: scene.turn_on
+          target:
+            entity_id: scene.green_brea
+        - delay: "00:00:10"
+        - service: scene.turn_on
+          target:
+            entity_id: scene.off_light
+
+
+
+
+

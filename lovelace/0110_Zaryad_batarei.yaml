@@ -1,0 +1,213 @@
+title: Battery
+icon: mdi:battery-charging-50
+
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Riven syhnalu** 
+         
+    - type: entities
+      show_header_toggle: false
+      entities:          
+        - entity: binary_sensor.unavailable_link_all
+        - entity: binary_sensor.unavailable_moroz
+        - entity: sensor.repeater1_linkquality
+          name: Repitor 1 riven syhnalu
+        - entity: sensor.dat_ruch_tual1_linkquality
+          name: Datchyk rukhu tualet1 riven syhnalu
+        - entity: sensor.dat_ruch_tual2_linkquality
+          name: Datchyk rukhu tualet2 riven syhnalu
+        - entity: sensor.dat_ruch_vanna1_linkquality
+          name: Datchyk rukhu vanna1 riven syhnalu
+        - entity: sensor.dat_ruch_vanna2_linkquality
+          name: Datchyk rukhu vanna2 dveri riven syhnalu
+        - entity: sensor.dat_ruch_kor1_linkquality
+          name: Datchyk rukhu koridor1 riven syhnalu
+        - entity: sensor.dat_ruch_kor2_linkquality
+          name: Datchyk rukhu koridor2 riven syhnalu
+        - entity: sensor.dat_ruch_kuchnya_linkquality
+          name: Datchyk rukhu kukhnia
+        - entity: sensor.dat_ruch_komora_linkquality
+          name: Datchyk rukhu Komora
+        - entity: sensor.dat_ruch_vital_linkquality
+          name: Datchyk rukhu vital
+        - entity: sensor.dat_ruch_ditach_linkquality
+          name: Datchyk rukhu dytiacha
+        - entity: sensor.dat_ruch_spal_linkquality
+          name: Datchyk rukhu spalnia
+        - entity: sensor.dat_ruch_pidjzd_linkquality
+          name: Datchyk rukhu pidizd
+        - entity: sensor.ds_vkhid_linkquality
+          name: Datchyk vidkryttia dveri vkhid
+        - entity: sensor.ds_tual_linkquality
+          name: Datchyk vidkryttia dveri tualet
+        - entity: sensor.ds_spal_vyl_linkquality
+          name: Datchyk vidkryttia dveri spal vyl
+        - entity: sensor.ds_vital_vyl_linkquality
+          name: Datchyk vidkryttia dveri vital vyl
+        - entity: sensor.knopka1_linkquality
+          name: Knopka 1 riven syhnalu
+        - entity: sensor.knopka2_linkquality
+          name: Knopka 2 riven syhnalu
+        - entity: sensor.knopka_3_vana_linkquality
+          name: Knopka 3 riven syhnalu
+        - entity: sensor.sknopka_vital_na4_linkquality
+          name: Knopka 4 riven syhnalu
+        - entity: sensor.knopka5_dit_linkquality
+          name: Knopka 5 dit riven syhnalu
+        - entity: sensor.term_vital3_linkquality
+          name: Termorehuliator vitalnia riven syhnalu
+        - entity: sensor.term_spal3_linkquality
+          name: Termorehuliator spalnia riven syhnalu
+        - entity: sensor.term_ditach3_linkquality
+          name: Termorehuliator dytiacha riven syhnalu
+        - entity: sensor.term_vanna3_linkquality
+          name: Termorehuliator vanna riven syhnalu
+        - entity: sensor.dat_temp_vyl_linkquality
+          name: Datchyk temperatury vulytsia riven syhnalu
+        - entity: sensor.dat_temp_vanna_linkquality
+          name: Datchyk temperatury vanna riven syhnalu
+        - entity: sensor.dat_temp_vital_linkquality
+          name: Datchyk temperatury vitalnia riven syhnalu
+        - entity: sensor.dat_temp_ditach_linkquality
+          name: Datchyk temperatury dytiacha riven syhnalu
+        - entity: sensor.dat_temp_spal_linkquality
+          name: Datchyk temperatury spalnia riven syhnalu
+        - entity: sensor.sw_kor1_vchid_linkquality
+          name: Peremyk koridor1 riven syhnalu
+        - entity: sensor.sw_kor2_linkquality
+          name: Peremyk koridor2 riven syhnalu
+        - entity: sensor.sw_kor3_komora_linkquality
+          name: Peremyk koridor3 riven syhnalu
+        - entity: sensor.sw_up_kuchnya_linkquality
+          name: Peremyk kukhnia riven syhnalu
+        - entity: sensor.sw_kuchnya_linkquality
+          name: Peremyk kukhnia2 riven syhnalu
+        - entity: sensor.sw_vitalnya_linkquality
+          name: Peremyk vitalnia riven syhnalu
+        - entity: sensor.sw_vital_vyl_linkquality
+          name: Peremyk vulytsia vital riven syhnalu
+        - entity: sensor.sw_dityacha_linkquality
+          name: Peremyk dytiacha riven syhnalu
+        - entity: sensor.sw_komora_linkquality
+          name: Peremyk Komora riven syhnalu
+        - entity: sensor.sw_tualet_linkquality
+          name: Peremyk tualet riven syhnalu
+        - entity: sensor.sw_vanna_linkquality
+          name: Peremyk vanna riven syhnalu
+        - entity: sensor.sw_spal_linkquality
+          name: Peremyk spalnia riven syhnalu
+        - entity: sensor.sw_spal_vyl_linkquality
+          name: Peremyk vulytsia spal riven syhnalu
+        - entity: sensor.lamp_tual_linkquality
+          name: Lampochka Ikea tualet riven syhnalu
+        - entity: sensor.lamp_vanna_linkquality
+          name: Lampochka Ikea vanna riven syhnalu
+        - entity: sensor.lamp_kor1_linkquality
+          name: Lampochka Ikea koridor1 vhid riven syhnalu
+        - entity: sensor.lamp_kor2_linkquality
+          name: Lampochka Ikea koridor2 riven syhnalu
+        - entity: sensor.lamp_vyl1_vital_linkquality
+          name: Lampochka Ikea vyl vital riven syhnalu
+        - entity: sensor.lamp_vyl2_spal_linkquality
+          name: Lampochka Ikea vyl spal riven syhnalu
+        - entity: sensor.lamp_komora_linkquality
+          name: Lampochka komora riven syhnalu
+        - entity: sensor.rgb_light_vital_linkquality
+          name: RGB lenta vitalnia riven syhnalu
+        - entity: sensor.socket1_ditach_linkquality
+          name: Rozetka1 Ditach linkquality
+        - entity: sensor.socket2_orange_linkquality
+          name: Rozetka2 Orange linkquality
+        - entity: sensor.socket3_blue_moroz_linkquality
+          name: Rozetka3 morozylka riven syhnalu
+        - entity: sensor.water_kuch1_linkquality
+          name: Datchyk protechky kuch1 riven syhnalu
+        - entity: sensor.zahrada1_linkquality
+          name: Poliv zahrady
+        - entity: sensor.dat_rain1_linkquality
+          name: Datchyk doschu
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Riven zariada** 
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+        - entity: binary_sensor.unavailable_battery_all
+        - entity: sensor.dat_ruch_tual1_battery
+          name: Datchyk rukhu tualet1 riven batarei
+        - entity: sensor.dat_ruch_tual2_battery
+          name: Datchyk rukhu tualet2 riven batarei
+        - entity: sensor.dat_ruch_vanna1_battery
+          name: Datchyk rukhu vanna1 riven batarei
+        - entity: sensor.dat_ruch_vanna2_battery
+          name: Datchyk rukhu vanna2 dveri riven batarei
+        - entity: sensor.dat_ruch_kor1_battery
+          name: Datchyk rukhu koridor1 riven batarei
+        - entity: sensor.dat_ruch_kor2_battery
+          name: Datchyk rukhu koridor2 riven batarei
+        - entity: sensor.dat_ruch_kuchnya_battery
+          name: Datchyk rukhu kukhnia
+        - entity: sensor.dat_ruch_komora_battery
+          name: Datchyk rukhu Komora
+        - entity: sensor.dat_ruch_vital_battery
+          name: Datchyk rukhu vitalnia
+        - entity: sensor.dat_ruch_ditach_battery
+          name: Datchyk rukhu dytiacha
+        - entity: sensor.dat_ruch_spal_battery
+          name: Datchyk rukhu spalnia
+        - entity: sensor.dat_ruch_pidjzd_battery
+          name: Datchyk rukhu pidizd
+        - entity: sensor.sw_kuchnya_battery
+          name: Peremyk kukhnia2 riven batarei
+        - entity: sensor.ds_vkhid_battery
+          name: Datchyk vidkryttia dveri vkhid
+        - entity: sensor.ds_tual_battery
+          name: Datchyk vidkryttia dveri tualet
+        - entity: sensor.ds_spal_vyl_battery
+          name: Datchyk vidkryttia dveri spal vyl
+        - entity: sensor.ds_vital_vyl_battery
+          name: Datchyk vidkryttia dveri vital vyl
+        - entity: sensor.knopka1_battery
+          name: Knopka 1 riven batarei
+        - entity: sensor.knopka2_battery
+          name: Knopka 2 riven batarei
+        - entity: sensor.knopka_3_vana_battery
+          name: Knopka 3 riven batarei
+        - entity: sensor.sknopka_vital_na4_battery
+          name: Knopka 4 riven batarei
+        - entity: sensor.knopka5_dit_battery
+          name: Knopka 5 dit riven batarei
+        - entity: binary_sensor.term_vital3_battery_low
+          name: Termorehuliator vitalnia riven batarei
+        - entity: binary_sensor.term_spal3_battery_low
+          name: Termorehuliator spalnia riven batarei
+        - entity: binary_sensor.term_ditach3_battery_low
+          name: Termorehuliator dytiacha riven batarei
+        - entity: binary_sensor.term_vanna3_battery_low
+          name: Termorehuliator vanna riven batarei
+        - entity: sensor.dat_temp_vyl_battery
+          name: Datchyk temperatury vulytsia riven batarei
+        - entity: sensor.dat_temp_vanna_battery
+          name: Datchyk temperatury vanna riven batarei
+        - entity: sensor.dat_temp_vital_battery
+          name: Datchyk temperatury vitalnia riven batarei
+        - entity: sensor.dat_temp_ditach_battery
+          name: Datchyk temperatury dytiacha riven batarei
+        - entity: sensor.dat_temp_spal_battery
+          name: Datchyk temperatury spalnia riven batarei
+        - entity: sensor.water_kuch1_battery
+          name: Datchyk protechky kuch1 riven batarei
+        - entity: binary_sensor.dat_rain1_battery_low
+          name: Datchyk doschu low
+        - entity: sensor.zahrada1_battery
+          name: Poliv zahrady
+        - entity: sensor.dat_rain1_battery
+          name: Datchyk doschu

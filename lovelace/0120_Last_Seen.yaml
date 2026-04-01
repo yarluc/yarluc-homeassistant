@@ -1,0 +1,39 @@
+title: Last_seen
+icon: mdi:account-clock-outline
+
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Koly ostannii raz bachyly. 18000 = 5 hodyn** 
+         
+    - type: entities
+      show_header_toggle: false
+      entities:          
+        - entity: sensor.dat_temp_ditach_control
+        - entity: sensor.dat_temp_spal_control
+        - entity: sensor.dat_temp_vanna_control
+        - entity: sensor.dat_temp_vital_control
+        - entity: sensor.dat_temp_vyl_control
+        - entity: sensor.ds_tual_control
+        - entity: sensor.ds_vital_vyl_control
+        - entity: sensor.ds_spal_vyl_control
+        - entity: sensor.term_ditach2_control
+        - entity: sensor.term_spal2_control
+        - entity: sensor.term_vanna2_control
+        - entity: sensor.term_vital2_control
+        - entity: sensor.dat_ruch_ditach_control
+        - entity: sensor.dat_ruch_komora_control
+        - entity: sensor.dat_ruch_kor1_control
+        - entity: sensor.dat_ruch_kor2_control
+        - entity: sensor.dat_ruch_kuchnya_control
+        - entity: sensor.dat_ruch_pidjzd_control
+        - entity: sensor.dat_ruch_spal_control
+        - entity: sensor.dat_ruch_tual1_control
+        - entity: sensor.dat_ruch_tual2_control
+        - entity: sensor.dat_ruch_vanna1_control
+        - entity: sensor.0x00158d0007ed4f41_control
+        - entity: sensor.dat_ruch_vital_control
+        - entity: sensor.socket3_blue_moroz_control

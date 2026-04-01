@@ -1,0 +1,68 @@
+light_package:
+
+    script:
+
+      light_report:
+        alias: Звіт про активне світло
+        sequence:
+         - service: notify.send_message
+           data:
+             entity_id: notify.telegram_bot_1342277784_598590244
+             message: >
+                 {{"\U0001F4C9"}} Чи світло горить
+                 {{"\U0001F4A1"}} {{ states('light.lamp_tual') }} Туалет
+                 {{"\U0001F4A1"}} {{ states('light.lamp_vanna') }} Ванна
+                 {{"\U0001F4A1"}} {{ states('light.lamp_kor1') }} Коридор1
+                 {{"\U0001F4A1"}} {{ states('light.lamp_kor2') }} Коридор2
+                 {{"\U0001F4A1"}} {{ states('light.lamp_vyl1_vital') }} Вулиця1
+                 {{"\U0001F4A1"}} {{ states('light.lamp_vyl2_spal') }} Вулиця2
+                 {{"\U0001F4A1"}} {{ states('light.lamp_komora') }} Комора ламп
+                 {{"\U0001F4A1"}} {{ states('switch.sonoff_1000c6761b') }} Кухня низ
+                 {{"\U0001F4A1"}} {{ states('switch.sonoff_1001078db6') }} Ванна умив
+                 {{"\U0001F4A1"}} {{ states('switch.sw_up_kuchnya') }} Кухня верх
+                 {{"\U0001F4A1"}} {{ states('switch.sw_vitalnya_right') }} Вітал над столом
+                 {{"\U0001F4A1"}} {{ states('switch.sw_vitalnya_left') }} Вітал над диваном
+                 {{"\U0001F4A1"}} {{ states('switch.sw_dityacha') }} Дитяча
+                 {{"\U0001F4A1"}} {{ states('switch.sw_komora') }} Комора
+                 {{"\U0001F4A1"}} {{ states('light.sw_spal') }} Спальня
+                 {{"\U0001F4C8"}} {{ states('light.rgb_light_vital') }} RGB лента вітал
+                 {{"\U0001F4A1"}} {{ states('switch.sw_vital_vyl') }} Вулиця
+
+
+    automation:   
+    
+        - id: light звіт
+          alias: send_light_report
+          initial_state: true
+          trigger:   
+             - platform: time_pattern
+               minutes: "/59"
+          condition:
+             - condition: state
+               entity_id: binary_sensor.super_at_home
+               state: 'off'
+             - condition: state
+               entity_id: binary_sensor.super_light
+               state: 'on'
+             - condition: state
+               entity_id: input_boolean.gosti_vdoma
+               state: 'off'
+          action:          
+           - service: script.turn_on
+             entity_id: 
+                - script.light_report
+               
+               
+        - id: Запит на light звіт            
+          alias: send_light_report_telegr
+          initial_state: true
+          trigger:
+          - platform: event
+            event_type: telegram_command
+            event_data:
+              command: '/light'
+          action:
+           - service: script.turn_on
+             entity_id: 
+                - script.light_report
+

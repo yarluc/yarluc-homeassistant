@@ -1,0 +1,50 @@
+title: Taimery, lohichni zminni
+icon: mdi:timer-sand
+
+      
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Taimery**
+
+
+    - type: horizontal-stack
+      cards:
+        - type: entities
+          entities: 
+            - entity: timer.tualet_timer_svitlo
+            - entity: timer.tualet_timer_vent
+            - entity: timer.tualet_timer_vent_to_start
+            - entity: timer.tualet_timer_vent_to_finish
+            - entity: timer.vanna_timer_svitlo
+            - entity: timer.vanna_timer_vent
+            - entity: timer.koridor_timer
+            - entity: timer.kuch_up_timer_svitlo
+            - entity: timer.kuch_down_timer_svitlo
+            - entity: timer.komora_timer_svitlo
+            - entity: timer.vyl_timer_svitlo
+
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Lohichni zminni**    
+          
+    - type: horizontal-stack
+      cards:
+        - type: entities
+          entities: 
+            - entity: input_boolean.light_auto_off_tua
+            - entity: input_boolean.light_auto_off_van
+            - entity: input_boolean.vent_auto_off_van
+            - entity: input_boolean.light_auto_off_kor
+            - entity: input_boolean.light_auto_on_kuch_up
+            - entity: input_boolean.light_auto_on_kuch_down
+            - entity: input_boolean.light_auto_off_kuch_up
+            - entity: input_boolean.light_auto_off_kuch_down
+            - entity: input_boolean.light_auto_off_komo
+            - entity: input_boolean.rgb_auto_on_vital

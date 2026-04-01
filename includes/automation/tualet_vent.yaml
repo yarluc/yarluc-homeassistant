@@ -1,0 +1,142 @@
+- alias: sw_on_vent_on_click_tua
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_tualet/action
+     payload: single_right
+   - trigger: event
+     event_type: timer.finished
+     event_data:
+       entity_id: timer.tualet_timer_vent_to_start
+  condition:
+   - condition: state
+     entity_id: switch.sw_tualet_right
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_tualet_right
+  - service: timer.start
+    data:
+      entity_id: timer.tualet_timer_vent
+
+
+- alias: sw_off_vent_on_click_tua
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_tualet/action
+     payload: single_right
+  condition:
+   - condition: state
+     entity_id: switch.sw_tualet_right
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_tualet_right
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_vent
+
+
+- alias: sw_off_timer_tua_vent
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.tualet_timer_vent
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.tualet_timer_vent_to_finish
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_tualet_right
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_vent
+
+
+
+- alias: sw_on_vent_timer_tua
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_tual_contact
+      to: 'off' 
+  condition:
+   - condition: state
+     entity_id: switch.sw_tualet_right
+     state: 'off'
+  action:
+  - service: timer.start
+    data:
+      entity_id: timer.tualet_timer_vent_to_start
+
+
+- alias: sw_on_vent_timer_tua2
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_tual_contact
+      to: 'off' 
+  condition:
+   - condition: state
+     entity_id: input_boolean.light_auto_off_tua
+     state: 'on'
+  action:
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_svitlo
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_tua
+  - service: light.turn_on
+    entity_id: light.lamp_tual
+    data_template:
+      brightness_pct: 15
+
+- alias: sw_off_vent_timer_tua
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_tual_contact
+      to: 'on' 
+  action:
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_vent_to_start
+
+
+- alias: sw_on_timer_on_open_door_tua
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_tual_contact
+      to: 'on'
+  condition:
+   - condition: state
+     entity_id: switch.sw_tualet_right
+     state: 'on'
+  action:
+  - service: timer.start
+    data:
+      entity_id: timer.tualet_timer_vent_to_finish
+
+- alias: sw_off_timer_on_close_door_tua
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_tual_contact
+      to: 'off'
+  condition:
+   - condition: state
+     entity_id: timer.tualet_timer_vent_to_finish
+     state: active
+  action:
+  - service: timer.cancel
+    data:
+      entity_id: timer.tualet_timer_vent_to_finish
+
+
+
+

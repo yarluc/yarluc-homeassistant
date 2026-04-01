@@ -1,0 +1,165 @@
+title: Hrafiky
+icon: mdi:math-integral
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: glance
+      entities:
+        - entity: sensor.dat_temp_vanna_temperature
+          name: vanna temp
+        - entity: sensor.dat_temp_spal_temperature
+          name: spal temp
+        - entity: sensor.dat_temp_ditach_temperature
+          name: dytiach temp
+        - entity: sensor.dat_temp_vital_temperature
+          name: vital temp
+        - entity: sensor.dat_temp_vyl_temperature
+          name: vyl temp
+
+  - type: vertical-stack
+    cards:
+    - type: glance
+      entities:
+        - entity: sensor.dat_temp_vanna_humidity
+          name: vanna volog
+        - entity: sensor.dat_temp_spal_humidity
+          name: spal volog
+        - entity: sensor.dat_temp_ditach_humidity
+          name: dytiach volog
+        - entity: sensor.dat_temp_vital_humidity
+          name: vital volog
+        - entity: sensor.dat_temp_vyl_humidity
+          name: vyl volog
+
+
+
+  - type: vertical-stack
+    cards:
+    - type: horizontal-stack
+      cards:
+      - type: sensor
+        entity: sensor.dat_temp_vanna_temperature
+        name: temp vanna
+        graph: line
+      - type: sensor
+        entity: sensor.dat_temp_vital_temperature
+        name: temp vitalna
+        graph: line
+    - type: horizontal-stack
+      cards:
+      - type: sensor
+        entity: sensor.dat_temp_ditach_temperature
+        name: temp dytachia
+        graph: line
+      - type: sensor
+        entity: sensor.dat_temp_spal_temperature
+        name: temp spalna
+        graph: line
+
+
+    - type: history-graph
+      entities:
+       - entity: sensor.dat_temp_vanna_temperature
+         name: temp vanna
+       - entity: sensor.dat_temp_vital_temperature
+         name: temp vitalna
+       - entity: sensor.dat_temp_ditach_temperature
+         name: temp dytachia
+       - entity: sensor.dat_temp_spal_temperature
+         name: temp spalna
+    - type: history-graph
+      entities:
+       - entity: sensor.dat_temp_vanna_humidity
+         name: vologist vanna
+       - entity: switch.sw_vanna_right
+         name: Vent vkl
+    - type: sensor
+      entity: sensor.dat_temp_vanna_humidity
+      name: vologist vanna
+      graph: line
+      detail: 2
+    - type: sensor
+      entity: sensor.dat_temp_vyl_temperature
+      name: temp vylica
+      graph: line
+      detail: 2
+    - type: history-graph
+      entities:
+       - entity: sensor.dat_temp_vyl_temperature
+         name: temp vylica
+    - type: history-graph
+      entities:
+       - entity: sensor.dat_temp_vanna_humidity
+         name: vologist vanna
+       - entity: sensor.dat_temp_vital_humidity
+         name: vologist vitalna
+       - entity: sensor.dat_temp_ditach_humidity
+         name: vologist dytachia
+       - entity: sensor.dat_temp_spal_humidity
+         name: vologist spalna
+       - entity: sensor.dat_temp_vyl_humidity
+         name: volog vylica
+    - type: history-graph
+      entities:
+       - entity: sensor.dat_temp_vyl_humidity
+         name: vologist vylica
+
+
+  - type: vertical-stack
+    cards:
+    - type: history-graph
+      entities:
+       - entity: sensor.thermo_temp_vital
+         name: temp vitalna termostat
+       - entity: sensor.dat_temp_vital_temperature
+         name: temp vitalna
+       - entity: sensor.dat_ruch_vital_temperature
+         name: temp vitalna2
+    - type: history-graph
+      entities:
+       - entity: sensor.thermo_temp_spal
+         name: temp spalna termostat
+       - entity: sensor.dat_temp_spal_temperature
+         name: temp spalna
+       - entity: sensor.dat_ruch_spal_temperature
+         name: temp spalna2
+    - type: history-graph
+      entities:
+       - entity: sensor.thermo_temp_ditach
+         name: temp dytachia termostat
+       - entity: sensor.dat_temp_ditach_temperature
+         name: temp dytachia
+       - entity: sensor.dat_ruch_ditach_temperature
+         name: temp dytachia2
+    - type: history-graph
+      entities:
+       - entity: sensor.thermo_temp_vanna
+         name: temp vanna termostat
+       - entity: sensor.dat_temp_vanna_temperature
+         name: temp vanna
+    - type: history-graph
+      entities:
+       - entity: binary_sensor.dat_rain1_water_leak
+         name: Dosch
+    - type: history-graph
+      hours_to_show: 24
+      entities:
+       - entity: device_tracker.pixel_6_78
+         name: Yaroslav vdoma
+       - entity: device_tracker.yana_ping
+         name: Yana vdoma
+       - entity: device_tracker.pixel_nazar
+         name: Nazar vdoma
+       - entity: device_tracker.pixel_artem
+         name: Artem vdoma
+    - type: glance
+      entities:
+        - entity: device_tracker.pixel_6_78
+          name: Yaroslav vdoma
+        - entity: device_tracker.yana_ping
+          name: Yana vdoma
+        - entity: device_tracker.pixel_nazar
+          name: Nazar vdoma
+        - entity: device_tracker.pixel_artem
+          name: Artem vdoma

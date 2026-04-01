@@ -1,0 +1,76 @@
+  smart_home_work:
+    name: Яна, весь розумний будинок працює
+    initial: on
+
+  zigbee_permit_join:
+    name: Allow devices to join
+    initial: off
+    icon: mdi:cellphone-wireless
+
+  term_work:
+    name: Батареї працюють чи ні
+    initial: off
+
+  term_work_vital:
+    name: Батареї працюють чи ні вітал
+    initial: off
+
+  term_work_ditach:
+    name: Батареї працюють чи ні дитяча
+    initial: off
+
+  term_work_spal:
+    name: Батареї працюють чи ні спал
+    initial: off
+
+  term_work_van:
+    name: Полотенцесушилка працює чи ні
+    initial: off
+
+  gosti_vdoma:
+    name: У нас гості вдома чи ні
+    initial: off
+
+  poliv:
+    name: Полив на заградці вкл чи ні
+    initial: off
+
+  light_auto_off_kor:
+    name: Забор світлу вмик авто коридор
+    initial: off
+
+  light_auto_off_van:
+    name: Забор світлу вмик авто ванна
+    initial: off
+
+  vent_auto_off_van:
+    name: Забор вент вмик авто ванна
+    initial: off
+
+  light_auto_off_tua:
+    name: Забор світлу вмик авто туалет
+    initial: off
+
+  light_auto_on_kuch_up:
+    name: Дозвіл світлу вмик авто кух вверх
+    initial: on
+
+  light_auto_on_kuch_down:
+    name: Дозвіл світлу вмик авто кух низ
+    initial: on
+
+  light_auto_off_kuch_up:
+    name: Дозвіл світлу вим авто кух вверх
+    initial: on
+
+  light_auto_off_kuch_down:
+    name: Дозвіл світлу вим авто кух низ
+    initial: on
+
+  light_auto_off_komo:
+    name: Забор світлу вмик авто комора
+    initial: off
+
+  rgb_auto_on_vital:
+    name: Дозвіл rgb світлу вмик вітальня
+    initial: on

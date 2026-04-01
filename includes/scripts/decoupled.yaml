@@ -1,0 +1,215 @@
+  set_decoupled_all:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor1_vchid/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor2/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor3_komora/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_spal_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vital_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+
+  set_control_all:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "control_left_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "control_right_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "control_left_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "control_right_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor1_vchid/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor2/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor3_komora/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_spal_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vital_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+
+
+
+  set_decoupled_left_sw_tualet:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "decoupled"}}'
+          
+  set_decoupled_right_sw_tualet:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "decoupled"}}'
+          
+  set_control_left_sw_tualet:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "control_left_relay"}}'
+          
+  set_control_right_sw_tualet:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_tualet/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "control_right_relay"}}'
+
+
+
+  set_decoupled_left_sw_vanna:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "decoupled"}}'
+          
+  set_decoupled_right_sw_vanna:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "decoupled"}}'
+          
+  set_control_left_sw_vanna:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "left", "state": "control_left_relay"}}'
+          
+  set_control_right_sw_vanna:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vanna/system/set"
+          payload_template: '{ "operation_mode": {"button": "right", "state": "control_right_relay"}}'
+
+
+
+  set_decoupled_sw_kor1:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor1_vchid/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+
+  set_control_sw_kor1:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor1_vchid/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+
+
+  set_decoupled_sw_kor2:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor2/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+
+  set_control_sw_kor2:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor2/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+
+
+  set_decoupled_sw_kor3:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor3_komora/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+
+  set_control_sw_kor3:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_kor3_komora/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+
+
+  set_decoupled_sw_spal_vyl:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_spal_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+
+  set_control_sw_spal_vyl:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_spal_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+
+
+  set_decoupled_sw_vital_vyl:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vital_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "decoupled"}}'
+
+  set_control_sw_vital_vyl:  
+    sequence:
+      - service: mqtt.publish
+        data_template:
+          topic: "zigbee2mqtt/sw_vital_vyl/system/set"
+          payload_template: '{ "operation_mode": {"button": "single", "state": "control_relay"}}'
+
+

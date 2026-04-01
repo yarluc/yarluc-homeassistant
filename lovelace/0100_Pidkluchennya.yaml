@@ -1,0 +1,18 @@
+title: CC 2531
+icon: mdi:usb-flash-drive
+
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Dobavlenye ustroistv**     
+
+    - type: entities
+      title: Dobavlenye Zigbee ustroistv
+      show_header_toggle: false
+      entities:
+         - entity: input_boolean.zigbee_permit_join
+         - entity: timer.zigbee_permit_join
+         - entity: sensor.bridge_state

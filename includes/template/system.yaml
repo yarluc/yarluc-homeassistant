@@ -1,0 +1,20 @@
+- sensor:
+    - name: "Последняя перезагрузка"
+      unique_id: last_boot_custom
+      icon: mdi:sort-clock-descending-outline
+      state: >
+        {% set lb = states('sensor.last_boot') %}
+        {% if lb in ['unknown', 'unavailable', ''] %}
+          unavailable
+        {% else %}
+          {% set uptime = as_timestamp(now()) - as_timestamp(lb) %}
+          {% set minutes = ((uptime % 3600) / 60) | int %}
+          {% set hours = ((uptime % 86400) / 3600) | int %}
+          {% set days = (uptime / 86400) | int %}
+
+          {% if uptime < 60 %}
+            Меньше минуты
+          {% else %}
+            {{ days }} д. {{ hours }} ч. {{ minutes }} мин.
+          {% endif %}
+        {% endif %}

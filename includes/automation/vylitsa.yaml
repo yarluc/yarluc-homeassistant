@@ -1,0 +1,151 @@
+- alias: sw_on_timer_on_time_vyl
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_spal_vyl/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vital_vyl/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka5_dit/action
+     payload: hold
+   - trigger: state
+     entity_id: input_button.but_vyl
+  action:
+  - service: timer.start
+    data:
+      entity_id: timer.vyl_timer_svitlo
+
+
+- alias: sw_on_vyl
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_spal_vyl/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vital_vyl/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka5_dit/action
+     payload: hold
+   - trigger: state
+     entity_id: input_button.but_vyl
+  condition:
+   - condition: state
+     entity_id: switch.sw_vital_vyl
+     state: 'off'
+   - condition: state
+     entity_id: light.lamp_vyl1_vital
+     state: 'off'
+   - condition: state
+     entity_id: light.lamp_vyl2_spal
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vital_vyl
+  - service: light.turn_on
+    entity_id: light.lamp_vyl1_vital
+  - service: light.turn_on
+    entity_id: light.lamp_vyl2_spal
+
+
+- alias: sw_off_vyl
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_spal_vyl/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vital_vyl/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka5_dit/action
+     payload: hold
+   - trigger: state
+     entity_id: input_button.but_vyl
+  condition:
+   - condition: state
+     entity_id: switch.sw_vital_vyl
+     state: 'on'
+   - condition: state
+     entity_id: light.lamp_vyl1_vital
+     state: 'on'
+   - condition: state
+     entity_id: light.lamp_vyl2_spal
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vital_vyl
+  - service: light.turn_off
+    entity_id: light.lamp_vyl1_vital
+  - service: light.turn_off
+    entity_id: light.lamp_vyl2_spal
+
+
+- alias: sw_off_timer_komo
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.vyl_timer_svitlo
+  condition:
+   - condition: state
+     entity_id: binary_sensor.ds_spal_vyl_contact
+     state: 'off'
+   - condition: state
+     entity_id: binary_sensor.ds_vital_vyl_contact
+     state: 'off'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vital_vyl
+  - service: light.turn_off
+    entity_id: light.lamp_vyl1_vital
+  - service: light.turn_off
+    entity_id: light.lamp_vyl2_spal
+
+- alias: sw_off_timer_komo2
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.vyl_timer_svitlo
+  conditions:
+      or:
+        - condition: state
+          entity_id: binary_sensor.ds_spal_vyl_contact
+          state: 'on'
+        - condition: state
+          entity_id: binary_sensor.ds_vital_vyl_contact
+          state: 'on'
+  action:
+  - service: timer.start
+    data:
+      entity_id: timer.vyl_timer_svitlo
+
+
+- alias: sw_on_timer_on_open_door_vyl
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.ds_spal_vyl_contact
+      to: 'on'
+    - platform: state
+      entity_id: binary_sensor.ds_vital_vyl_contact
+      to: 'on'
+  conditions:
+      or:
+        - condition: state
+          entity_id: switch.sw_vital_vyl
+          state: 'on'
+        - condition: state
+          entity_id: light.lamp_vyl1_vital
+          state: 'on'
+        - condition: state
+          entity_id: light.lamp_vyl2_spal
+          state: 'on'
+  action:
+  - service: timer.start
+    data:
+      entity_id: timer.vyl_timer_svitlo

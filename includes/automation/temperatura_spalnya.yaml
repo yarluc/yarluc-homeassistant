@@ -1,0 +1,176 @@
+- alias: spalnya_heeting_1
+  trigger:
+  - at: '05:50'
+    platform: time
+  - at: '06:02'
+    platform: time
+  - at: '06:47'
+    platform: time
+  action:
+    - choose:
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'on'
+          - condition: state
+            entity_id: climate.term_spal3
+            state: 'off'
+        sequence:
+          - service: climate.set_hvac_mode
+            target:
+              entity_id: climate.term_spal3
+            data:
+              hvac_mode: heat
+          - delay: 00:00:10
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 24
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'on'
+          - condition: state
+            entity_id: climate.term_spal3
+            state: 'heat'
+        sequence:
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 24
+
+
+- alias: spalnya_heeting_2
+  trigger:
+  - at: '07:30'
+    platform: time
+  - at: '18:02'
+    platform: time
+  - at: '18:10'
+    platform: time
+  - at: '22:02'
+    platform: time
+  - at: '23:02'
+    platform: time
+  - at: '08:02'
+    platform: time
+  - at: '09:02'
+    platform: time
+  - platform: state
+    entity_id: input_boolean.term_work_spal
+    from: 'off'
+    to: 'on'
+  action:
+    - choose:
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'on'
+          - condition: state
+            entity_id: climate.term_spal3
+            state: 'off'
+        sequence:
+          - service: climate.set_hvac_mode
+            target:
+              entity_id: climate.term_spal3
+            data:
+              hvac_mode: heat
+          - delay: 00:00:10
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 22
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'on'
+          - condition: state
+            entity_id: climate.term_spal3
+            state: 'heat'
+        sequence:
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 22
+
+
+- alias: spalnya_heeting_3
+  trigger:
+  - at: '01:00'
+    platform: time
+  action:
+    - choose:
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'on'
+          - condition: state
+            entity_id: climate.term_spal3
+            state: 'off'
+        sequence:
+          - service: climate.set_hvac_mode
+            target:
+              entity_id: climate.term_spal3
+            data:
+              hvac_mode: heat
+          - delay: 00:00:10
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 21
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'on'
+          - condition: state
+            entity_id: climate.term_spal3
+            state: 'heat'
+        sequence:
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 21
+
+
+- alias: spalnya_heeting_0
+  trigger:
+  - at: '12:00'
+    platform: time
+  - at: '19:00'
+    platform: time
+  - at: '06:02'
+    platform: time
+  - at: '18:02'
+    platform: time
+  - at: '22:02'
+    platform: time
+  - at: '08:02'
+    platform: time
+  - platform: state
+    entity_id: input_boolean.term_work_spal
+    from: 'on'
+    to: 'off'
+  action:
+    - choose:
+      - conditions:
+          - condition: state
+            entity_id: input_boolean.term_work_spal
+            state: 'off'
+        sequence:
+          - service: climate.set_temperature
+            target:
+              entity_id: climate.term_spal3
+            data:
+              temperature: 10
+          - delay: 00:00:30
+          - service: climate.set_hvac_mode
+            target:
+              entity_id: climate.term_spal3
+            data:
+              hvac_mode: 'off'

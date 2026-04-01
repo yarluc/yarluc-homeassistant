@@ -1,0 +1,44 @@
+- alias: sw_on_switch_auto_tualet
+  trigger:
+    - platform: time_pattern
+      minutes: "/1"
+  condition:
+   - condition: state
+     entity_id: switch.sw_tualet_left
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_tualet_left
+  - service: light.turn_off
+    entity_id: light.lamp_tual
+
+- alias: sw_on_switch_auto_vanna
+  trigger:
+    - platform: time_pattern
+      minutes: "/1"
+  condition:
+   - condition: state
+     entity_id: switch.sw_vanna_left
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vanna_left
+  - service: light.turn_off
+    entity_id: light.lamp_vanna
+
+
+- alias: sw_on_switch_auto_kor
+  trigger:
+    - platform: time_pattern
+      minutes: "/1"
+  condition:
+   - condition: state
+     entity_id: switch.sw_kor2
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_kor2
+  - service: light.turn_off
+    entity_id: light.lamp_kor1
+  - service: light.turn_off
+    entity_id: light.lamp_kor2

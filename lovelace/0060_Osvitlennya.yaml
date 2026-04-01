@@ -1,0 +1,110 @@
+title: Yaskravist
+icon: mdi:lightbulb-group
+      
+cards:
+  - type: vertical-stack
+    cards:
+
+    - type: horizontal-stack
+      cards:
+        - type: glance
+          entities:
+            - entity: sensor.dat_ruch_vanna1_illuminance
+              name: vanna1
+            - entity: sensor.dat_ruch_vanna2_illuminance
+              name: vanna2 dveri
+            - entity: sensor.dat_ruch_kor1_illuminance
+              name: Kor1
+            - entity: sensor.dat_ruch_kor2_illuminance
+              name: Kor2
+            - entity: sensor.dat_ruch_kuchnya_illuminance
+              name: kukhnia
+            - entity: sensor.dat_ruch_vital_illuminance
+              name: vitalnia
+            - entity: sensor.dat_ruch_ditach_illuminance
+              name: dytiacha
+            - entity: sensor.dat_ruch_spal_illuminance
+              name: spalnia
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          entities:
+            - entity: sensor.dat_ruch_kor1_illuminance
+              name: osvitlennia koridor1 vhid
+            - entity: sensor.dat_ruch_kor2_illuminance
+              name: osvitlennia koridor2
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_vital_illuminance
+              name: osvitlennia vitalnia
+            - entity: sensor.dat_ruch_ditach_illuminance
+              name: osvitlennia dytiacha
+            - entity: sensor.dat_ruch_spal_illuminance
+              name: osvitlennia spalnia
+
+
+
+  - type: vertical-stack
+    cards:
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_vanna1_illuminance
+              name: osvitlennia vanna1
+            - entity: sensor.dat_ruch_vanna2_illuminance
+              name: osvitlennia vanna2 dveri
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_kor1_illuminance
+              name: osvitlennia Kor1
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_kor2_illuminance
+              name: osvitlennia Kor2
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_kuchnya_illuminance
+              name: osvitlennia kukhnia
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_vital_illuminance
+              name: osvitlennia vitalnia
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_ditach_illuminance
+              name: osvitlennia dytiacha
+
+    - type: horizontal-stack
+      cards:
+        - type: history-graph
+          hours_to_show: 24
+          entities:
+            - entity: sensor.dat_ruch_spal_illuminance
+              name: osvitlennia spalnia

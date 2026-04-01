@@ -1,0 +1,36 @@
+- alias: smart_home_work_on
+  trigger:
+   - platform: state
+     entity_id: input_boolean.smart_home_work
+     to: 'on'
+  action:
+  - service: script.turn_on
+    entity_id: 
+      - script.set_decoupled_left_sw_tualet
+      - script.set_decoupled_right_sw_tualet
+      - script.set_decoupled_left_sw_vanna
+      - script.set_decoupled_right_sw_vanna
+      - script.set_decoupled_sw_kor1
+      - script.set_decoupled_sw_kor2
+      - script.set_decoupled_sw_kor3
+      - script.set_decoupled_sw_spal_vyl
+      - script.set_decoupled_sw_vital_vyl
+
+
+- alias: smart_home_work_off
+  trigger:
+   - platform: state
+     entity_id: input_boolean.smart_home_work
+     to: 'off'
+  action:
+  - service: script.turn_on
+    entity_id: 
+      - script.set_control_left_sw_tualet
+      - script.set_control_right_sw_tualet
+      - script.set_control_left_sw_vanna
+      - script.set_control_right_sw_vanna
+      - script.set_control_sw_kor1
+      - script.set_control_sw_kor2
+      - script.set_control_sw_kor3
+      - script.set_control_sw_spal_vyl
+      - script.set_control_sw_vital_vyl

@@ -1,0 +1,203 @@
+- alias: "move_last_time_all_house"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.super_motion
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_all_house
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_sup_tual"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.super_tual_motion
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_sup_tual
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+- alias: "move_last_time_tual1"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_tual1_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_tual1
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+- alias: "move_last_time_tual2"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_tual2_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_tual2
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+- alias: "move_last_time_set_sup_van"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.super_vanna_motion
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_sup_van
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+- alias: "move_last_time_set_van"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_vanna1_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_van
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+- alias: "move_last_time_set_van2"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_vanna2_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_van2
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_sup_kor"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.super_koridor_motion
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_sup_kor
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_kor"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_kor1_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_kor
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+- alias: "move_last_time_set_kor2"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_kor2_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_kor2
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_kuch"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_kuchnya_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_kuch
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_vital"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_vital_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_vital
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_ditach"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_ditach_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_ditach
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_spal"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_spal_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_spal
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_komora"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_komora_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_komora
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+- alias: "move_last_time_set_pidjzd"
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.dat_ruch_pidjzd_occupancy
+    to: 'on'
+  action:
+  - service: var.set
+    data:
+      entity_id:
+        - var.move_last_time_pidjzd
+      value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
+
+

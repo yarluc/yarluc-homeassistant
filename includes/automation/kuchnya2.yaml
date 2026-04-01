@@ -1,0 +1,99 @@
+- alias: sw_off_light_nad_div
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: double_left
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 2_single
+  condition:
+   - condition: state
+     entity_id: switch.sw_vitalnya_left
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vitalnya_left
+
+- alias: sw_on_light_nad_div
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: double_left
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 2_single
+  condition:
+   - condition: state
+     entity_id: switch.sw_vitalnya_left
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vitalnya_left
+
+- alias: sw_off_light_nad_stol
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: double_right
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: double
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 3_single
+  condition:
+   - condition: state
+     entity_id: switch.sw_vitalnya_right
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vitalnya_right
+
+- alias: sw_on_light_nad_stol
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: double_right
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: double
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 3_single
+  condition:
+   - condition: state
+     entity_id: switch.sw_vitalnya_right
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vitalnya_right
+
+
+- alias: sw_on_light_vital
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: hold_left
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vitalnya_left
+  - service: switch.turn_on
+    entity_id: switch.sw_vitalnya_right
+
+- alias: sw_off_light_vital
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: hold_right
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vitalnya_left
+  - service: switch.turn_off
+    entity_id: switch.sw_vitalnya_right
+

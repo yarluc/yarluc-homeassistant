@@ -1,0 +1,16 @@
+title: Pogoda
+icon: mdi:weather-partly-snowy-rainy
+
+cards:
+
+    - type: weather-forecast
+      entity: weather.forecast_weather_lehovec
+      show_current: true
+      show_forecast: true
+      forecast_type: hourly
+    - type: media-control
+      entity: media_player.lg_webos_tv_nano793ne
+    - type: media-control
+      entity: media_player.lg_webos_tv_f88a
+    - type: media-control
+      entity: media_player.lg_webos_smart_tv_vital

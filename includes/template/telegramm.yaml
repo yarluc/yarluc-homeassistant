@@ -1,0 +1,24 @@
+- sensor:
+    - default_entity_id: sensor.unavailable_now_light
+      name: "Всего недоступных светильников -"
+      state: >
+        {{ states.light | selectattr('state', 'equalto', 'unavailable') | list | length }}
+      icon: mdi:counter
+
+    - default_entity_id: sensor.unavailable_now_switch
+      name: "Всего недоступных реле -"
+      state: >
+        {{ states.switch | selectattr('state', 'equalto', 'unavailable') | list | length }}
+      icon: mdi:counter
+
+    - default_entity_id: sensor.unavailable_now_sensor
+      name: "Всего недоступных сенсоров -"
+      state: >
+        {{ states.sensor | selectattr('state', 'equalto', 'unavailable') | list | length }}
+      icon: mdi:counter
+
+    - default_entity_id: sensor.unavailable_now_binary_sensor
+      name: "Всего недоступных бинарных сенсоров -"
+      state: >
+        {{ states.binary_sensor | selectattr('state', 'equalto', 'unavailable') | list | length }}
+      icon: mdi:counter

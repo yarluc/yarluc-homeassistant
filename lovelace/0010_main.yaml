@@ -1,0 +1,127 @@
+title: Main
+icon: mdi:shield-home
+
+cards:
+
+  - type: vertical-stack
+    cards:
+    
+    - type: markdown
+      content: >
+         **Tekushchee sostoianye**
+         
+    - type: entities
+      show_header_toggle: false
+      entities:
+        - entity: sensor.time
+          name: Tekushchee vremia
+          icon: mdi:clock-outline
+        - entity: sensor.date
+          name: Data
+          icon: mdi:calendar-check-outline
+        - type: custom:time-picker-card
+          entity: input_datetime.reminder_time
+          name: Nagaduvannya chas
+          hour_mode: 24
+          layout:
+            hour_mode: column
+            align_controls: right
+#        - entity: sensor.uptime
+#          name: Uptime Pi server
+        - entity: sensor.uptime
+          name: Uptime Home Assistant
+        - entity: input_boolean.term_work
+        - entity: input_boolean.term_work_van
+        - entity: input_boolean.gosti_vdoma
+        - entity: input_boolean.poliv
+        - entity: binary_sensor.super_light
+        - entity: binary_sensor.light_during_day
+        - entity: binary_sensor.water_kuch1_water_leak
+
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+        - entity: sensor.last_google_backup
+        - entity: sensor.backups_in_google_drive
+        - entity: sensor.backups_in_home_assistant
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+         - entity: sensor.unavailable_now_light
+         - entity: sensor.unavailable_now_switch             
+         - entity: sensor.unavailable_now_sensor             
+         - entity: sensor.unavailable_now_binary_sensor
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+         - entity: input_boolean.smart_home_work
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Grafiki** 
+
+    - type: horizontal-stack
+      cards:
+
+       - type: gauge
+         name: Zagruzka CPU
+         unit: '%'
+         entity: sensor.processor_use
+         severity:
+            green: 0
+            yellow: 60
+            red: 85
+         
+       - type: gauge
+         name: Zagruzka ОЗУ
+         unit: '%'
+         entity: sensor.memory_use_percent
+         severity:
+            green: 0
+            yellow: 60
+            red: 85
+            
+    - type: horizontal-stack
+      cards:
+
+       - type: gauge
+         name: Dysk zapovnenyi
+         unit: '%'
+         entity: sensor.disk_use_percent
+         severity:
+            green: 0
+            yellow: 60
+            red: 85    
+            
+       - type: gauge
+         name: Vilnoho mistsia
+         unit: 'Гб'
+         entity: sensor.disk_free
+         severity:
+            red: 2
+            yellow: 6
+            green: 8
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+        - entity: sensor.maria_db_size
+          name: Obiem bazy danykh
+          icon: mdi:database
+
+    - type: entities
+      entities:
+        - entity: switch.zahrada1_l1
+        - entity: switch.zahrada1_l2
+
+
+    - type: history-graph
+      entities:
+       - entity: sensor.maria_db_size
+         name: Maria DB
+

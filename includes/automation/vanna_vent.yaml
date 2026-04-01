@@ -1,0 +1,85 @@
+- alias: sw_on_vent_on_click_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vanna/action
+     payload: single_right
+  condition:
+   - condition: state
+     entity_id: switch.sw_vanna_right
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vanna_right
+  - service: timer.start
+    data:
+      entity_id: timer.vanna_timer_vent
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.vent_auto_off_van
+
+- alias: sw_off_vent_on_click_van
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_vanna/action
+     payload: single_right
+  condition:
+   - condition: state
+     entity_id: switch.sw_vanna_right
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vanna_right
+  - service: timer.cancel
+    data:
+      entity_id: timer.vanna_timer_vent
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.vent_auto_off_van
+
+- alias: sw_off_timer_van_vent
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.vanna_timer_vent
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vanna_right
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.vent_auto_off_van
+
+
+- alias: sw_on_vent_on_volog_van
+  initial_state: true
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.dat_temp_vanna_humidity
+      above: 62
+  condition:
+   - condition: state
+     entity_id: switch.sw_vanna_right
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_vanna_right
+
+
+- alias: sw_off_vent_on_volog_van
+  initial_state: true
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.dat_temp_vanna_humidity
+      below: 57
+  condition:
+   - condition: state
+     entity_id: switch.sw_vanna_right
+     state: 'on'
+   - condition: state
+     entity_id: input_boolean.vent_auto_off_van
+     state: 'off'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_vanna_right

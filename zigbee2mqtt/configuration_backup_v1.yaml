@@ -1,0 +1,50 @@
+external_converters: []
+devices:
+  - devices.yaml
+groups:
+  - groups.yaml
+homeassistant: true
+permit_join: false
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://core-mosquitto:1883
+  user: addons
+  password: mouresoh3ado6aiNu1Iri7con6thei1rohD5gee7jooyoj4iem0Chiozai9Eigoo
+serial:
+  port: /dev/ttyUSB0
+advanced:
+  log_level: warn
+  pan_id: 6447
+  channel: 15
+  network_key:
+    - 1
+    - 3
+    - 4
+    - 7
+    - 9
+    - 11
+    - 13
+    - 15
+    - 1
+    - 2
+    - 4
+    - 6
+    - 9
+    - 10
+    - 12
+    - 13
+  availability_blocklist: []
+  availability_passlist: []
+  last_seen: ISO_8601_local
+  homeassistant_legacy_entity_attributes: false
+  legacy_api: false
+  legacy_availability_payload: false
+device_options:
+  legacy: false
+blocklist: []
+passlist: []
+queue: {}
+frontend:
+  port: 8099
+experimental: {}
+availability: false

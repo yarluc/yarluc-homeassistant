@@ -1,0 +1,88 @@
+title: Termorehuliatory
+icon: mdi:temperature-celsius
+cards:
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Panel termorehuliatoriv**    
+          
+    - type: horizontal-stack
+      cards:
+        - type: thermostat
+          entity: climate.term_vital3
+          name: Termorehuliator Vitalnia
+        - type: thermostat
+          entity: climate.term_ditach3
+          name: Termorehuliator Dytiacha
+        - type: thermostat
+          entity: climate.term_spal3
+          name: Termorehuliator Spalnia
+        - type: thermostat
+          entity: climate.term_vanna3
+          name: Termorehuliator Vanna
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Graf Termorehuliatoriv** 
+         
+
+    - type: history-graph
+      entities:
+       - entity: climate.term_vital3
+         name: temp Vitalnia
+    - type: history-graph
+      entities:
+       - entity: climate.term_ditach3
+         name: temp Dytiacha
+    - type: history-graph
+      entities:
+       - entity: climate.term_spal3
+         name: temp Spalnia
+    - type: history-graph
+      entities:
+       - entity: climate.term_vanna3
+         name: temp Vanna
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+        - entity: climate.term_vital3
+          name: Termorehuliator Vitalnia
+        - entity: climate.term_ditach3
+          name: Termorehuliator Dytiacha
+        - entity: climate.term_spal3
+          name: Termorehuliator Spalnia
+        - entity: climate.term_vanna3
+          name: Termorehuliator Vanna
+
+  - type: vertical-stack
+    cards:
+    - type: markdown
+      content: >
+         **Zminni Termorehuliatoriv** 
+
+    - type: entities
+      show_header_toggle: false
+      entities:
+        - entity: script.term_reset_all
+          name: uvimknuti/vimknuti vsi termoregulatory
+        - entity: var.want_temp_vital
+        - entity: sensor.thermo_set_temp_vital
+        - entity: input_boolean.term_work_vital
+        - entity: binary_sensor.want_temp_problem_vital
+        - entity: var.want_temp_ditach
+        - entity: sensor.thermo_set_temp_ditach
+        - entity: input_boolean.term_work_ditach
+        - entity: binary_sensor.want_temp_problem_ditach
+        - entity: var.want_temp_spal
+        - entity: sensor.thermo_set_temp_spal
+        - entity: input_boolean.term_work_spal
+        - entity: binary_sensor.want_temp_problem_spal
+        - entity: var.want_temp_vanna
+        - entity: sensor.thermo_set_temp_vanna
+        - entity: input_boolean.term_work_van
+        - entity: binary_sensor.want_temp_problem_vanna

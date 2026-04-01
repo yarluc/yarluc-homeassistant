@@ -1,0 +1,214 @@
+- alias: sw_on_light_on_motion_kuch_up
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_kuchnya_up
+     to: 'on'
+  condition:
+   - condition: time
+     after: '09:30:00'
+     before: '20:30:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_on_kuch_up
+     state: 'on'
+   - condition: numeric_state
+     entity_id: sensor.dat_ruch_vital_illuminance
+     below: 70
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_up_kuchnya
+
+- alias: sw_on_light_on_motion_kuch_down
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_kuchnya_down
+     to: 'on'
+  condition:
+   - condition: time
+     after: '07:05:00'
+     before: '19:30:00'
+   - condition: state
+     entity_id: input_boolean.light_auto_on_kuch_down
+     state: 'on'
+   - condition: numeric_state
+     entity_id: sensor.dat_ruch_vital_illuminance
+     below: 200
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sonoff_1000c6761b
+
+- alias: sw_off_light_in_10_mins_kuch_up
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_kuchnya_up
+    to: 'on' 
+    for:
+      minutes: 1
+  condition:
+   - condition: state
+     entity_id: input_boolean.light_auto_off_kuch_up
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_up_kuchnya
+
+- alias: sw_off_light_in_10_mins_kuch_down
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_kuchnya_down
+    to: 'on' 
+    for:
+      minutes: 1
+  condition:
+   - condition: state
+     entity_id: input_boolean.light_auto_off_kuch_down
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1000c6761b
+
+- alias: sw_off_light_on_click_kuch_up
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: single_left
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 4_single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: release
+  condition:
+   - condition: state
+     entity_id: switch.sw_up_kuchnya
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_up_kuchnya
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_on_kuch_up
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_kuch_up
+  - service: timer.start
+    data:
+      entity_id: timer.kuch_up_timer_svitlo
+
+- alias: sw_off_light_on_click_kuch_down
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: single_right
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 1_single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: release
+  condition:
+   - condition: state
+     entity_id: switch.sonoff_1000c6761b
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1000c6761b
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_on_kuch_down
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_kuch_down
+  - service: timer.start
+    data:
+      entity_id: timer.kuch_down_timer_svitlo
+
+- alias: sw_on_light_on_click_kuch_up
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: single_left
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 4_single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: release
+  condition:
+   - condition: state
+     entity_id: switch.sw_up_kuchnya
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_up_kuchnya
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_on_kuch_up
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_kuch_up
+  - service: timer.start
+    data:
+      entity_id: timer.kuch_up_timer_svitlo
+
+- alias: sw_on_light_on_click_kuch_down
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_kuchnya/action
+     payload: single_right
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka_vital_na4/action
+     payload: 1_single
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/Knopka2/action
+     payload: release
+  condition:
+   - condition: state
+     entity_id: switch.sonoff_1000c6761b
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sonoff_1000c6761b
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_on_kuch_down
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_kuch_down
+  - service: timer.start
+    data:
+      entity_id: timer.kuch_down_timer_svitlo
+
+- alias: sw_off_timer_kuch_up
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.kuch_up_timer_svitlo
+  action:
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_on_kuch_up
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_kuch_up
+  - service: switch.turn_off
+    entity_id: switch.sw_up_kuchnya
+
+- alias: sw_off_timer_kuch_down
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.kuch_down_timer_svitlo
+  action:
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_on_kuch_down
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_kuch_down
+  - service: switch.turn_off
+    entity_id: switch.sonoff_1000c6761b
+

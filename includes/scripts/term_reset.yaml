@@ -1,0 +1,85 @@
+  term_reset_all:  
+    sequence:
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_vanna3
+        data:
+          hvac_mode: heat
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_spal3
+        data:
+          hvac_mode: heat
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_ditach3
+        data:
+          hvac_mode: heat
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_vital3
+        data:
+          hvac_mode: heat
+      - delay: 00:00:10
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_vanna3
+        data:
+          temperature: 29
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_spal3
+        data:
+          temperature: 25
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_ditach3
+        data:
+          temperature: 25
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_vital3
+        data:
+          temperature: 25
+      - delay: 00:02:00
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_vanna3
+        data:
+          temperature: 10
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_spal3
+        data:
+          temperature: 10
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_ditach3
+        data:
+          temperature: 10
+      - service: climate.set_temperature
+        target:
+          entity_id: climate.term_vital3
+        data:
+          temperature: 10
+      - delay: 00:00:10
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_vanna3
+        data:
+          hvac_mode: 'off'
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_spal3
+        data:
+          hvac_mode: 'off'
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_ditach3
+        data:
+          hvac_mode: 'off'
+      - service: climate.set_hvac_mode
+        target:
+          entity_id: climate.term_vital3
+        data:
+          hvac_mode: 'off'

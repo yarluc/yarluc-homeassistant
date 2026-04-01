@@ -1,0 +1,132 @@
+'0x00158d00042b018e':
+  friendly_name: sw_kor3_komora
+'0x00158d00044e3ffd':
+  friendly_name: sw_spal_vyl
+'0x00158d00044e3e81':
+  friendly_name: sw_vital_vyl
+'0x60a423fffe3f5fda':
+  friendly_name: sw_spal
+'0x00158d0004175d60':
+  friendly_name: sw_dityacha
+'0x00158d0002422c92':
+  friendly_name: sw_tualet
+'0x00158d00041b582f':
+  friendly_name: sw_kor2
+'0x00158d00024efc54':
+  friendly_name: sw_vanna
+'0x00158d0004844cce':
+  friendly_name: dat_ruch_vanna1
+'0x00158d0007ed4f41':
+  friendly_name: dat_ruch_vanna2
+'0x00158d00069c5e5d':
+  friendly_name: dat_ruch_spal
+'0x00158d00073a2ca8':
+  friendly_name: dat_ruch_pidjzd
+'0x00158d0004496aba':
+  friendly_name: dat_temp_ditach
+'0x00158d000852b688':
+  friendly_name: dat_ruch_tual2
+'0x00158d0003d0aada':
+  friendly_name: ds_tual
+'0x00158d00039798e5':
+  friendly_name: knopka1
+'0x00158d00069b0aca':
+  friendly_name: ds_vital_vyl
+'0x00158d00069d10ef':
+  friendly_name: ds_spal_vyl
+'0x00158d00019d1c0e':
+  friendly_name: dat_temp_spal
+'0x00158d00042832b8':
+  friendly_name: sw_vitalnya
+'0x00158d0004175d7d':
+  friendly_name: sw_komora
+'0x00158d0004175d29':
+  friendly_name: sw_kor1_vchid
+'0x00158d0004235f5f':
+  friendly_name: sw_up_kuchnya
+'0xdc8e95fffe8a7019':
+  friendly_name: dimm_spal1
+'0x847127fffed41c82':
+  friendly_name: Knopka_vital_na4
+'0x00158d00056a6b8e':
+  friendly_name: sw_kuchnya
+'0x00158d0003d29522':
+  friendly_name: dat_ruch_tual1
+'0x00158d0003d202b3':
+  friendly_name: dat_ruch_komora
+'0x00158d000636df46':
+  friendly_name: Knopka2
+'0x04cf8cdf3c7c37d9':
+  friendly_name: Knopka_3_vana
+'0x00158d0003e839a1':
+  friendly_name: dat_ruch_kor1
+'0x00158d000483f0cf':
+  friendly_name: dat_ruch_kor2
+'0x00158d0006791c3e':
+  friendly_name: dat_ruch_ditach
+'0x00158d00068ba706':
+  friendly_name: dat_ruch_vital
+'0x00158d0005cf4ba0':
+  friendly_name: dat_ruch_kuchnya
+'0x00124b0022ed11c1':
+  friendly_name: rgb_light_vital
+'0x60a423fffed27437':
+  friendly_name: repeater1
+'0xa4c1384e68fb8e35':
+  friendly_name: socket2_orange
+'0xa4c138bfae850e36':
+  friendly_name: socket3_blue_moroz
+'0xa4c1381b5b3e3672':
+  friendly_name: socket1_ditach
+'0xbc33acfffebd4ef5':
+  friendly_name: lamp_kor2
+'0xbc33acfffeb17e7e':
+  friendly_name: lamp_kor1
+'0xbc33acfffea99ffb':
+  friendly_name: lamp_vanna
+'0x588e81fffe0ffa3f':
+  friendly_name: lamp_tual
+'0x003c84fffe2eec7d':
+  friendly_name: lamp_vyl1_vital
+'0x84ba20fffed70917':
+  friendly_name: lamp_vyl2_spal
+'0x0c4314fffe5ce530':
+  friendly_name: term_spal3
+  homeassistant: {}
+  legacy: false
+  optimistic: true
+  retain: true
+'0x0c4314fffe5fe286':
+  friendly_name: term_ditach3
+  homeassistant: {}
+  legacy: false
+  optimistic: true
+  retain: true
+'0x0c4314fffee9d758':
+  friendly_name: term_vanna3
+  homeassistant: {}
+  legacy: false
+  optimistic: true
+  retain: true
+'0x00158d00044a2ca4':
+  friendly_name: '0x00158d00044a2ca4'
+'0xa4c138a44af299c0':
+  friendly_name: dat_temp_vyl
+'0x00158d0006397b96':
+  friendly_name: Knopka5_dit
+'0x00158d000ad5cea0':
+  friendly_name: dat_temp_vanna
+'0x680ae2fffee3ccdc':
+  friendly_name: lamp_komora
+'0xa4c138803e9846dd':
+  friendly_name: water_kuch1
+'0x00158d0003d0c403':
+  friendly_name: ds_vkhid
+'0x7cc6b6fffe1ffae6':
+  friendly_name: term_vital3
+'0x781c9dfffeef8110':
+  friendly_name: zahrada1
+'0xa4c138c2921e9843':
+  friendly_name: dat_rain1
+'0xa4c13813af8247c0':
+  friendly_name: socket4_immax

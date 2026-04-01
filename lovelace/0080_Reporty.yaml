@@ -1,0 +1,53 @@
+title: telegram
+icon: mdi:message-text
+
+cards:
+    - type: entities
+      show_header_toggle: false
+      entities:
+         - entity: script.send_message_1
+           name: test vidpravka v telehram
+         - entity: script.system_report
+         - entity: script.link_report
+         - entity: script.battery_report
+         - entity: script.moroz_report
+         - entity: script.light_report
+         - entity: script.restart_ha
+           name: Перезапустити HA
+    - type: entities
+      show_header_toggle: false
+      entities:
+         - entity: sensor.sw_vanna_left_decoupled
+         - entity: sensor.sw_vanna_right_decoupled
+         - entity: sensor.sw_tualet_left_decoupled
+         - entity: sensor.sw_tualet_right_decoupled
+         - entity: sensor.sw_kor1_vchid_decoupled
+         - entity: sensor.sw_kor2_decoupled
+         - entity: sensor.sw_kor3_komora_decoupled
+         - entity: sensor.sw_vital_vyl_decoupled
+         - entity: sensor.sw_spal_vyl_decoupled
+    - type: entities
+      show_header_toggle: false
+      entities:
+         - entity: script.set_decoupled_all
+           name: vse pid rozumnyi kontrol
+         - entity: script.set_control_all
+           name: vse pratsiuie yak prosto peremykach
+         - entity: script.set_decoupled_left_sw_tualet
+         - entity: script.set_decoupled_right_sw_tualet
+         - entity: script.set_control_left_sw_tualet
+         - entity: script.set_control_right_sw_tualet
+         - entity: script.set_decoupled_left_sw_vanna
+         - entity: script.set_decoupled_right_sw_vanna
+         - entity: script.set_control_left_sw_vanna
+         - entity: script.set_control_right_sw_vanna
+         - entity: script.set_decoupled_sw_kor1
+         - entity: script.set_control_sw_kor1
+         - entity: script.set_decoupled_sw_kor2
+         - entity: script.set_control_sw_kor2
+         - entity: script.set_decoupled_sw_kor3
+         - entity: script.set_control_sw_kor3
+         - entity: script.set_decoupled_sw_spal_vyl
+         - entity: script.set_control_sw_spal_vyl
+         - entity: script.set_decoupled_sw_vital_vyl
+         - entity: script.set_control_sw_vital_vyl

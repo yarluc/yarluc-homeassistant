@@ -1,0 +1,47 @@
+  zigbee_permit_join:
+    name: Time remaining
+    duration: 600
+
+  koridor_timer:
+    name: Світло коридор
+    duration: 60
+
+  vanna_timer_svitlo:
+    name: Світло ванна
+    duration: 60
+
+  vanna_timer_vent:
+    name: Ванна вент викл через
+    duration: 900
+
+  tualet_timer_svitlo:
+    name: Світло туалет
+    duration: 60
+
+  tualet_timer_vent:
+    name: Туал вент викл через
+    duration: 900
+
+  tualet_timer_vent_to_start:
+    name: Туал вент запуститься через
+    duration: 180
+
+  tualet_timer_vent_to_finish:
+    name: Туал вент викл бо двері відкр через
+    duration: 120
+
+  kuch_up_timer_svitlo:
+    name: Світло кухня вверх
+    duration: 600
+
+  kuch_down_timer_svitlo:
+    name: Світло кухня низ
+    duration: 600
+
+  komora_timer_svitlo:
+    name: Світло комора
+    duration: 60
+
+  vyl_timer_svitlo:
+    name: Світло вулиця
+    duration: 3600

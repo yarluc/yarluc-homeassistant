@@ -1,0 +1,136 @@
+- binary_sensor:
+    - device_class: light
+      default_entity_id: binary_sensor.super_light
+      name: "Горить світло в домі"
+      state: >
+        {{ is_state('light.lamp_tual', 'on')
+           or is_state('light.lamp_vanna', 'on')
+           or is_state('light.lamp_kor1', 'on')
+           or is_state('light.lamp_kor2', 'on')
+           or is_state('light.lamp_vyl1_vital', 'on')
+           or is_state('light.lamp_vyl2_spal', 'on')
+           or is_state('light.rgb_light_vital', 'on')
+           or is_state('light.lamp_komora', 'on')
+           or is_state('switch.sonoff_1000c6761b', 'on')
+           or is_state('switch.sonoff_1001078db6', 'on')
+           or is_state('switch.sw_up_kuchnya', 'on')
+           or is_state('switch.sw_vitalnya_right', 'on')
+           or is_state('switch.sw_vitalnya_left', 'on')
+           or is_state('switch.sw_dityacha', 'on')
+           or is_state('switch.sw_komora', 'on')
+           or is_state('light.sw_spal', 'on')
+           or is_state('switch.sw_vital_vyl', 'on') }}
+      icon: mdi:head-idea
+
+    - device_class: safety
+      default_entity_id: binary_sensor.unavailable_link_all
+      name: "Є недоступні пристрої"
+      state: >
+        {{ states('sensor.dat_ruch_tual1_linkquality')|float == 0
+           or states('sensor.dat_ruch_tual2_linkquality')|float == 0
+           or states('sensor.dat_ruch_vanna1_linkquality')|float == 0
+           or states('sensor.dat_ruch_vanna2_linkquality')|float == 0
+           or states('sensor.dat_ruch_kuchnya_linkquality')|float == 0
+           or states('sensor.dat_ruch_komora_linkquality')|float == 0
+           or states('sensor.dat_ruch_vital_linkquality')|float == 0
+           or states('sensor.dat_ruch_ditach_linkquality')|float == 0
+           or states('sensor.dat_ruch_spal_linkquality')|float == 0
+           or states('sensor.dat_ruch_kor1_linkquality')|float == 0
+           or states('sensor.dat_ruch_kor2_linkquality')|float == 0
+           or states('sensor.dat_ruch_pidjzd_linkquality')|float == 0
+           or states('sensor.repeater1_linkquality')|float == 0
+           or states('sensor.Knopka1_linkquality')|float == 0
+           or states('sensor.knopka2_linkquality')|float == 0
+           or states('sensor.knopka_3_vana_linkquality')|float == 0
+           or states('sensor.sknopka_vital_na4_linkquality')|float == 0
+           or states('sensor.Knopka5_dit_linkquality')|float == 0
+           or states('sensor.ds_vkhid_linkquality')|float == 0
+           or states('sensor.ds_tual_linkquality')|float == 0
+           or states('sensor.ds_spal_vyl_linkquality')|float == 0
+           or states('sensor.ds_vital_vyl_linkquality')|float == 0
+           or states('sensor.term_vital3_linkquality')|float == 0
+           or states('sensor.term_spal3_linkquality')|float == 0
+           or states('sensor.term_ditach3_linkquality')|float == 0
+           or states('sensor.term_vanna3_linkquality')|float == 0
+           or states('sensor.dat_temp_vyl_linkquality')|float == 0
+           or states('sensor.dat_temp_vanna_linkquality')|float == 0
+           or states('sensor.dat_temp_vital_linkquality')|float == 0
+           or states('sensor.dat_temp_ditach_linkquality')|float == 0
+           or states('sensor.dat_temp_spal_linkquality')|float == 0
+           or states('sensor.sw_kor1_vchid_linkquality')|float == 0
+           or states('sensor.sw_kor2_linkquality')|float == 0
+           or states('sensor.sw_kor3_komora_linkquality')|float == 0
+           or states('sensor.sw_up_kuchnya_linkquality')|float == 0
+           or states('sensor.sw_kuchnya_linkquality')|float == 0
+           or states('sensor.sw_vitalnya_linkquality')|float == 0
+           or states('sensor.sw_vital_vyl_linkquality')|float == 0
+           or states('sensor.sw_dityacha_linkquality')|float == 0
+           or states('sensor.sw_komora_linkquality')|float == 0
+           or states('sensor.sw_tualet_linkquality')|float == 0
+           or states('sensor.sw_vanna_linkquality')|float == 0
+           or states('sensor.sw_spal_linkquality')|float == 0
+           or states('sensor.sw_spal_vyl_linkquality')|float == 0
+           or states('sensor.rgb_light_vital_linkquality')|float == 0
+           or states('sensor.socket1_ditach_linkquality')|float == 0
+           or states('sensor.socket2_orange_linkquality')|float == 0
+           or states('sensor.socket3_blue_moroz_linkquality')|float == 0
+           or states('sensor.water_kuch1_linkquality')|float == 0
+           or states('sensor.dat_rain1_linkquality')|float == 0
+           or states('sensor.zahrada1_linkquality')|float == 0
+           or states('sensor.lamp_tual_linkquality')|float == 0
+           or states('sensor.lamp_vanna_linkquality')|float == 0
+           or states('sensor.lamp_vyl1_vital_linkquality')|float == 0
+           or states('sensor.lamp_vyl2_spal_linkquality')|float == 0
+           or states('sensor.lamp_komora_linkquality')|float == 0
+           or states('sensor.lamp_kor1_linkquality')|float == 0
+           or states('sensor.lamp_kor2_linkquality')|float == 0 }}
+      icon: mdi:alien-outline
+
+    - device_class: safety
+      default_entity_id: binary_sensor.unavailable_battery_all
+      name: "Є слабкий заряд батареї"
+      state: >
+        {{ states('sensor.dat_ruch_tual1_battery')|float < 40
+           or states('sensor.dat_ruch_tual2_battery')|float < 40
+           or states('sensor.dat_ruch_vanna1_battery')|float < 40
+           or states('sensor.dat_ruch_vanna2_battery')|float < 40
+           or states('sensor.dat_ruch_kuchnya_battery')|float < 40
+           or states('sensor.dat_ruch_komora_battery')|float < 40
+           or states('sensor.dat_ruch_vital_battery')|float < 40
+           or states('sensor.dat_ruch_ditach_battery')|float < 40
+           or states('sensor.dat_ruch_spal_battery')|float < 40
+           or states('sensor.dat_ruch_kor1_battery')|float < 40
+           or states('sensor.dat_ruch_kor2_battery')|float < 40
+           or states('sensor.dat_ruch_pidjzd_battery')|float < 40
+           or states('sensor.Knopka1_battery')|float < 40
+           or states('sensor.knopka2_battery')|float < 40
+           or states('sensor.knopka_3_vana_battery')|float < 40
+           or states('sensor.sknopka_vital_na4_battery')|float < 40
+           or states('sensor.Knopka5_dit_battery')|float < 40
+           or states('sensor.ds_vkhid_battery')|float < 40
+           or states('sensor.ds_tual_battery')|float < 40
+           or states('sensor.ds_spal_vyl_battery')|float < 40
+           or states('sensor.ds_vital_vyl_battery')|float < 40
+           or states('sensor.sw_kuchnya_battery')|float < 40
+           or states('sensor.water_kuch1_battery')|float < 40
+           or states('sensor.dat_rain1_battery')|float < 40
+           or states('sensor.zahrada1_battery')|float < 30
+           or is_state('binary_sensor.term_vanna3_battery_low', 'on')
+           or is_state('binary_sensor.term_spal3_battery_low', 'on')
+           or is_state('binary_sensor.term_ditach3_battery_low', 'on')
+           or is_state('binary_sensor.term_vital3_battery_low', 'on')
+           or is_state('binary_sensor.dat_rain1_battery_low', 'on')
+           or states('sensor.dat_temp_vyl_battery')|float < 10
+           or states('sensor.dat_temp_vanna_battery')|float < 29
+           or states('sensor.dat_temp_vital_battery')|float < 40
+           or states('sensor.dat_temp_ditach_battery')|float < 40
+           or states('sensor.dat_temp_spal_battery')|float < 40 }}
+      icon: mdi:alien
+
+    - device_class: safety
+      default_entity_id: binary_sensor.unavailable_moroz
+      name: "Морозилка недоступна, так?"
+      state: >
+        {{ is_state('switch.socket3_blue_moroz', 'off')
+           or is_state('switch.socket3_blue_moroz', 'unavailable') }}
+      icon: mdi:alien-outline

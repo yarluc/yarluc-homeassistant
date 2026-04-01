@@ -1,0 +1,93 @@
+- alias: sw_on_light_on_motion_komora
+  initial_state: true
+  trigger:
+   - platform: state
+     entity_id: binary_sensor.motion_no_light_komora
+     to: 'on'
+  condition:
+   - condition: state
+     entity_id: input_boolean.light_auto_off_komo
+     state: 'off'
+  action:
+  - service: switch.turn_on
+    entity_id: switch.sw_komora
+  - service: light.turn_on
+    entity_id: light.lamp_komora
+    data_template:
+      brightness_pct: 100
+
+- alias: sw_off_light_on_click_switch_komo
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_komora/action
+     payload: single
+  condition:
+   - condition: state
+     entity_id: switch.sw_komora
+     state: 'on'
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_komora
+  - service: light.turn_off
+    entity_id: light.lamp_komora
+  - service: input_boolean.turn_on
+    data:
+      entity_id: input_boolean.light_auto_off_komo
+  - service: timer.start
+    data:
+      entity_id: timer.komora_timer_svitlo
+
+
+- alias: sw_on_light_on_click_switch_komo
+  initial_state: true
+  triggers:
+   - trigger: mqtt
+     topic: zigbee2mqtt_slzb/sw_komora/action
+     payload: double
+  condition:
+   - condition: state
+     entity_id: switch.sw_komora
+     state: 'off'
+  action:
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_komo
+  - service: timer.cancel
+    data:
+      entity_id: timer.komora_timer_svitlo
+  - delay:
+      seconds: 1
+  - service: switch.turn_on
+    entity_id: switch.sw_komora
+  - service: light.turn_on
+    entity_id: light.lamp_komora
+    data_template:
+      brightness_pct: 100
+
+- alias: sw_off_timer_komo
+  trigger:
+    - platform: event
+      event_type: timer.finished
+      event_data:
+        entity_id: timer.komora_timer_svitlo
+  action:
+  - service: input_boolean.turn_off
+    data:
+      entity_id: input_boolean.light_auto_off_komo
+
+- alias: sw_off_light_in_10_mins_komora
+  trigger:
+  - platform: state
+    entity_id: binary_sensor.no_motion_light_komora
+    to: 'on' 
+    for:
+      minutes: 1
+  action:
+  - service: switch.turn_off
+    entity_id: switch.sw_komora
+  - service: light.turn_off
+    entity_id: light.lamp_komora
+
+
+    

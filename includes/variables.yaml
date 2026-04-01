@@ -1,0 +1,100 @@
+  move_last_time_all_house:
+    friendly_name: 'Останній рух весь будинок в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_sup_tual:
+    friendly_name: 'Останній рух в туалеті в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_tual1:
+    friendly_name: 'Останній рух в туалеті1 в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_tual2:
+    friendly_name: 'Останній рух в туалеті2 в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_sup_van:
+    friendly_name: 'Останній рух в ванні в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_van:
+    friendly_name: 'Останній рух в ванні1 в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_van2:
+    friendly_name: 'Останній рух в ванні2 двері в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_sup_kor:
+    friendly_name: 'Останній рух в коридорі в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_kor:
+    friendly_name: 'Останній рух в коридорі1 в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_kor2:
+    friendly_name: 'Останній рух в коридорі2 в'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_kuch:
+    friendly_name: 'Останній рух в кухні'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_vital:
+    friendly_name: 'Останній рух в вітальні'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_ditach:
+    friendly_name: 'Останній рух в дитячій'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_spal:
+    friendly_name: 'Останній рух в спальні'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_komora:
+    friendly_name: 'Останній рух в коморі'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  move_last_time_pidjzd:
+    friendly_name: 'Останній рух в підїзді'
+    initial_value: 0
+    icon: mdi:account-multiple-remove-outline
+
+  want_temp_vital:
+    friendly_name: 'Очикувана темп регул вітяльня'
+    initial_value: 20
+    icon: mdi:thermometer-lines
+
+  want_temp_ditach:
+    friendly_name: 'Очикувана темп регул дитяча'
+    initial_value: 20
+    icon: mdi:thermometer-lines
+
+  want_temp_spal:
+    friendly_name: 'Очикувана темп регул спальня'
+    initial_value: 20
+    icon: mdi:thermometer-lines
+
+  want_temp_vanna:
+    friendly_name: 'Очикувана темп регул ванна'
+    initial_value: 14
+    icon: mdi:thermometer-lines
+
