@@ -14,6 +14,9 @@ cards:
          - entity: script.light_report
          - entity: script.restart_ha
            name: Перезапустити HA
+         - entity: script.sashlik_report
+         - entity: script.rebra_report
+         - entity: script.gryb_report
     - type: entities
       show_header_toggle: false
       entities:

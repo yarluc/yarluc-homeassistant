@@ -114,7 +114,7 @@
            or states('sensor.sw_kuchnya_battery')|float < 40
            or states('sensor.water_kuch1_battery')|float < 40
            or states('sensor.dat_rain1_battery')|float < 40
-           or states('sensor.zahrada1_battery')|float < 30
+           or states('sensor.zahrada1_battery')|float < 26
            or is_state('binary_sensor.term_vanna3_battery_low', 'on')
            or is_state('binary_sensor.term_spal3_battery_low', 'on')
            or is_state('binary_sensor.term_ditach3_battery_low', 'on')

@@ -11,16 +11,52 @@
       entity_id: binary_sensor.dat_rain1_water_leak
       state: 'off'
       for:
-        hours: 5
+        hours: 4
   action:
     - service: switch.turn_on
       entity_id: switch.zahrada1_l1
 
-- alias: zahrada1_l1_off_at_1710
+- alias: zahrada1_l1_auto_off_after_10min
+  initial_state: true
+  mode: restart
+  trigger:
+    - platform: state
+      entity_id: switch.zahrada1_l1
+      to: "on"
+  action:
+    - delay: "00:10:00"
+    - service: switch.turn_off
+      target:
+        entity_id: switch.zahrada1_l1
+
+- alias: zahrada2_l1_on_at_1711
   initial_state: true
   trigger:
     - platform: time
-      at: "17:10:00"
+      at: "20:11:00"
+  condition:
+    - condition: state
+      entity_id: input_boolean.poliv
+      state: 'on'
+    - condition: state
+      entity_id: binary_sensor.dat_rain1_water_leak
+      state: 'off'
+      for:
+        hours: 4
   action:
+    - service: switch.turn_on
+      entity_id: switch.zahrada1_l2
+
+
+- alias: zahrada2_l1_auto_off_after_8min
+  initial_state: true
+  mode: restart
+  trigger:
+    - platform: state
+      entity_id: switch.zahrada1_l2
+      to: "on"
+  action:
+    - delay: "00:08:00"
     - service: switch.turn_off
-      entity_id: switch.zahrada1_l1
+      target:
+        entity_id: switch.zahrada1_l2

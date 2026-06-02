@@ -1,0 +1,13 @@
+[2026-04-24 08:26:26] error: 	z2m: MQTT error: read ECONNRESET
+[2026-04-24 08:26:27] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:27] error: 	z2m: Not connected to MQTT server!
+[2026-04-24 08:26:28] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:29] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:34] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:35] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:36] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:37] error: 	z2m: Not connected to MQTT server!
+[2026-04-24 08:26:37] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:38] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:39] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-24 08:26:40] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883

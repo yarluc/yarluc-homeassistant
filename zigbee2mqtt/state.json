@@ -6,10 +6,10 @@
     "0x00158d0002b35847": {
         "last_seen": "2025-12-02T08:08:19+01:00",
         "linkquality": 150,
-        "temperature": 22.99,
-        "humidity": 36.88,
-        "pressure": 1001.7,
-        "voltage": 3005,
+        "temperature": 27.5,
+        "humidity": 38.71,
+        "pressure": 986.4,
+        "voltage": 3015,
         "battery": 100,
         "power_outage_count": 10296
     }

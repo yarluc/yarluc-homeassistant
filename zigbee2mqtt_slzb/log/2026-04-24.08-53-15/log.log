@@ -1,0 +1,16 @@
+[2026-04-28 20:08:52] error: 	z2m: Publish 'set' 'state' to 'sw_vitalnya' failed: 'Error: ZCL command 0x00158d00042832b8/2 genOnOff.on({}, {"timeout":10000,"disableResponse":false,"disableRecovery":false,"disableDefaultResponse":false,"direction":0,"reservedBits":0,"writeUndiv":false}) failed (Timeout - 11035 - 2 - 84 - 6 - 11 after 10000ms)'
+[2026-04-29 07:55:42] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:43] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:44] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:45] error: 	z2m: Not connected to MQTT server!
+[2026-04-29 07:55:45] error: 	z2m: Cannot send message: topic: 'zigbee2mqtt_slzb/socket2_orange', payload: '{"child_lock":"UNLOCK","countdown":0,"current":0,"energy":113.03,"indicator_mode":"on/off","last_seen":"2026-04-29T07:55:45+02:00","linkquality":83,"power":0,"power_outage_memory":"restore","state":"OFF","update":{"installed_version":-1,"latest_version":-1,"state":null},"voltage":231}
+[2026-04-29 07:55:45] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:46] error: 	z2m: Not connected to MQTT server!
+[2026-04-29 07:55:48] error: 	z2m: MQTT error: connect ECONNREFUSED 172.30.33.1:1883
+[2026-04-29 07:55:49] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:50] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:51] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:52] error: 	z2m: MQTT error: 
+[2026-04-29 07:55:53] error: 	z2m: MQTT error: 
+[2026-05-02 08:54:26] error: 	zh:zstack:znp: Socket error Error: read ECONNRESET
+[2026-05-02 08:54:26] error: 	z2m: Adapter disconnected, stopping

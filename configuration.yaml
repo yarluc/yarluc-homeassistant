@@ -15,12 +15,23 @@ homeassistant:
   latitude: !secret latitude_coord
   longitude: !secret longitude_coord
 
-
 lovelace:
-  mode: yaml
+  resource_mode: yaml
   resources:
     - url: /hacsfiles/lovelace-time-picker-card/time-picker-card.js
       type: module
+  dashboards:
+    lovelace:
+      mode: yaml
+      filename: ui-lovelace.yaml
+      title: Main
+      icon: mdi:view-dashboard
+      show_in_sidebar: true
+#lovelace:
+#  mode: yaml
+#  resources:
+#    - url: /hacsfiles/lovelace-time-picker-card/time-picker-card.js
+#      type: module
 #device_tracker:
 #  - platform: ping
 #    count: 2

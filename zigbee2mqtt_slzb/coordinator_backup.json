@@ -2,9 +2,9 @@
   "metadata": {
     "format": "zigpy/open-coordinator-backup",
     "version": 1,
-    "source": "zigbee-herdsman@9.0.2",
+    "source": "zigbee-herdsman@10.0.5",
     "internal": {
-      "date": "2026-03-31T23:03:06.770Z",
+      "date": "2026-06-02T14:03:58.934Z",
       "znpVersion": 1
     }
   },
@@ -25,7 +25,7 @@
   "network_key": {
     "key": "01030407090a0c0f01020406080a0c0d",
     "sequence_number": 0,
-    "frame_counter": 22096703
+    "frame_counter": 23762375
   },
   "devices": [
     {
@@ -294,7 +294,7 @@
       }
     },
     {
-      "nwk_address": "ee9c",
+      "nwk_address": "6e13",
       "ieee_address": "00158d0003d29522",
       "is_child": false,
       "link_key": {
@@ -464,7 +464,7 @@
       }
     },
     {
-      "nwk_address": "8e8b",
+      "nwk_address": "a9d7",
       "ieee_address": "bc33acfffeb17e7e",
       "is_child": false,
       "link_key": {
@@ -484,23 +484,23 @@
       }
     },
     {
-      "nwk_address": "2a98",
+      "nwk_address": "8b3e",
       "ieee_address": "588e81fffe0ffa3f",
       "is_child": false,
       "link_key": {
         "key": "069192c66db2df89b9b7e2f5c4e8bb4e",
         "rx_counter": 0,
-        "tx_counter": 618
+        "tx_counter": 620
       }
     },
     {
-      "nwk_address": "3d08",
+      "nwk_address": "7879",
       "ieee_address": "003c84fffe2eec7d",
       "is_child": false,
       "link_key": {
         "key": "4ebdff78b269373b14d938c794190492",
-        "rx_counter": 0,
-        "tx_counter": 620
+        "rx_counter": 24592,
+        "tx_counter": 630
       }
     },
     {
@@ -514,9 +514,9 @@
       }
     },
     {
-      "nwk_address": "43fa",
+      "nwk_address": "accf",
       "ieee_address": "0c4314fffe5ce530",
-      "is_child": true,
+      "is_child": false,
       "link_key": {
         "key": "6134dab3121f786505f36595622cd13f",
         "rx_counter": 0,
@@ -526,7 +526,7 @@
     {
       "nwk_address": "7bdc",
       "ieee_address": "a4c138a44af299c0",
-      "is_child": false,
+      "is_child": true,
       "link_key": {
         "key": "46d41f419f51f4b2f9f26f72360b9075",
         "rx_counter": 0,
@@ -534,13 +534,13 @@
       }
     },
     {
-      "nwk_address": "bafe",
+      "nwk_address": "77e3",
       "ieee_address": "0c4314fffee9d758",
       "is_child": false,
       "link_key": {
-        "key": "334ad16ccc45928a153ae2c596215535",
-        "rx_counter": 0,
-        "tx_counter": 0
+        "key": "c5ef7bcdaec5c541b5dcd297ca027a67",
+        "rx_counter": 28677,
+        "tx_counter": 140
       }
     },
     {
@@ -574,7 +574,7 @@
       }
     },
     {
-      "nwk_address": "bab0",
+      "nwk_address": "dea7",
       "ieee_address": "680ae2fffee3ccdc",
       "is_child": false,
       "link_key": {

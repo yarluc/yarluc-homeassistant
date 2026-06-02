@@ -139,9 +139,14 @@ cards:
        - entity: sensor.dat_temp_vanna_temperature
          name: temp vanna
     - type: history-graph
+      hours_to_show: 48
       entities:
        - entity: binary_sensor.dat_rain1_water_leak
          name: Dosch
+       - entity: switch.zahrada1_l1
+         name: zahrada_krap
+       - entity: switch.zahrada1_l2
+         name: zahrada_poliv_norm
     - type: history-graph
       hours_to_show: 24
       entities:
