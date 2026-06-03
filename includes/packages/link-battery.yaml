@@ -200,8 +200,8 @@ link_battery:
                at: "21:02:00"
              - platform: state
                entity_id: binary_sensor.unavailable_link_all
-               from: "off"
                to: "on"
+               for: "08:00:00"
           condition:
              - condition: state
                entity_id: binary_sensor.unavailable_link_all
@@ -275,6 +275,10 @@ link_battery:
           trigger:
             - platform: time
               at: "16:35:00"
+            - platform: state
+              entity_id: binary_sensor.last_seen_over_24h
+              from: "off"
+              to: "on"
           condition:
             - condition: template
               value_template: >
