@@ -1,0 +1,87 @@
+title: Battery New
+icon: mdi:battery-sync
+
+cards:
+
+  - type: vertical-stack
+    cards:
+      - type: entities
+        title: Status
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.unavailable_link_all
+          - entity: binary_sensor.unavailable_battery_all
+          - entity: binary_sensor.unavailable_moroz
+
+      - type: markdown
+        title: Link quality
+        content: |
+          {% set sensors = states.sensor
+            | selectattr('entity_id', 'search', '_linkquality$')
+            | list %}
+          {% if sensors | count == 0 %}
+          No linkquality sensors found.
+          {% else %}
+          {% set ns = namespace(rows=[]) %}
+          {% for sensor in sensors %}
+          {% set ns.rows = ns.rows + [(sensor.state | float(0), sensor.name, sensor.state)] %}
+          {% endfor %}
+          | Device | Link |
+          |---|---:|
+          {% for value, name, state in ns.rows | sort(reverse=true) %}
+          | {{ name }} | {{ state }} |
+          {% endfor %}
+          {% endif %}
+
+      - type: markdown
+        title: Battery
+        content: |
+          {% set sensors = states.sensor
+            | selectattr('entity_id', 'search', '_battery$')
+            | list %}
+          {% set binary_sensors = states.binary_sensor
+            | selectattr('entity_id', 'search', '_battery_low$')
+            | sort(attribute='entity_id')
+            | list %}
+          {% if (sensors | count == 0) and (binary_sensors | count == 0) %}
+          No battery sensors found.
+          {% else %}
+          {% set ns = namespace(rows=[]) %}
+          {% for sensor in sensors %}
+          {% set ns.rows = ns.rows + [(sensor.state | float(0), sensor.name, sensor.state, sensor.attributes.unit_of_measurement | default('', true))] %}
+          {% endfor %}
+          | Device | Battery |
+          |---|---:|
+          {% for value, name, state, unit in ns.rows | sort(reverse=true) %}
+          | {{ name }} | {{ state }}{{ unit }} |
+          {% endfor %}
+          {% for sensor in binary_sensors %}
+          | {{ sensor.name }} | {{ sensor.state }} |
+          {% endfor %}
+          {% endif %}
+
+      - type: markdown
+        title: Last seen
+        content: |
+          {% set sensors = states.sensor
+            | selectattr('entity_id', 'search', '_last_seen$')
+            | list %}
+          {% if sensors | count == 0 %}
+          No last seen sensors found.
+          {% else %}
+          {% set ns = namespace(rows=[]) %}
+          {% for sensor in sensors %}
+          {% set seconds = (as_timestamp(now()) - as_timestamp(sensor.state, 0)) | int(0) %}
+          {% set days = seconds // 86400 %}
+          {% set hours = (seconds % 86400) // 3600 %}
+          {% set minutes = (seconds % 3600) // 60 %}
+          {% set remaining_seconds = seconds % 60 %}
+          {% set age = days ~ 'd ' ~ hours ~ 'h ' ~ minutes ~ 'm ' ~ remaining_seconds ~ 's' %}
+          {% set ns.rows = ns.rows + [(seconds, sensor.name, age)] %}
+          {% endfor %}
+          | Device | Last seen ago |
+          |---|---:|
+          {% for value, name, age in ns.rows | sort(reverse=true) %}
+          | {{ name }} | {{ age }} |
+          {% endfor %}
+          {% endif %}

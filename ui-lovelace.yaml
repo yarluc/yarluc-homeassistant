@@ -12,3 +12,4 @@ views:
   - !include lovelace/0100_Pidkluchennya.yaml
   - !include lovelace/0110_Zaryad_batarei.yaml
   - !include lovelace/0120_Last_Seen.yaml
+  - !include lovelace/0130_Zaryad_batarei_new.yaml
