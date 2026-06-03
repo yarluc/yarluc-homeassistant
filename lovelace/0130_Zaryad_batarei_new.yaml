@@ -12,6 +12,7 @@ cards:
           - entity: binary_sensor.unavailable_link_all
           - entity: binary_sensor.unavailable_battery_all
           - entity: binary_sensor.unavailable_moroz
+          - entity: binary_sensor.last_seen_over_24h
 
       - type: markdown
         title: Link quality

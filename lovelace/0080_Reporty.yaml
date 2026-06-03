@@ -10,6 +10,7 @@ cards:
          - entity: script.system_report
          - entity: script.link_report
          - entity: script.battery_report
+         - entity: script.last_seen_report
          - entity: script.moroz_report
          - entity: script.light_report
          - entity: script.restart_ha

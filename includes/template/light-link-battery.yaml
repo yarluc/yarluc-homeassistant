@@ -127,6 +127,35 @@
            or states('sensor.dat_temp_spal_battery')|float < 40 }}
       icon: mdi:alien
 
+    - device_class: problem
+      default_entity_id: binary_sensor.last_seen_over_24h
+      name: "Е пристрої без оновлення >24 годин"
+      state: >
+        {% set now_ts = as_timestamp(now()) %}
+
+        {# загальна група: будь-який sensor з _last_seen > 24h #}
+        {% set any_over_24h = namespace(found=false) %}
+        {% for sensor in states.sensor if sensor.entity_id.endswith('_last_seen')
+           and sensor.state not in ['unknown', 'unavailable', 'none'] %}
+          {% set ts = as_timestamp(sensor.state, None) %}
+          {% if ts is not none %}
+            {% set seconds = (now_ts - ts) | int(0) %}
+            {% if seconds > 86400 %}
+              {% set any_over_24h.found = true %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {# окремі lamp_*: >72h #}
+        {% set lamp_vyl1 = as_timestamp(states('sensor.lamp_vyl1_vital_last_seen'), None) %}
+        {% set lamp_vyl2 = as_timestamp(states('sensor.lamp_vyl2_spal_last_seen'), None) %}
+
+        {% set lamp1_over_72h = lamp_vyl1 is not none and (now_ts - lamp_vyl1) | int(0) > 259200 %}
+        {% set lamp2_over_72h = lamp_vyl2 is not none and (now_ts - lamp_vyl2) | int(0) > 259200 %}
+
+        {{ any_over_24h.found or lamp1_over_72h or lamp2_over_72h }}
+      icon: mdi:clock-alert
+
     - device_class: safety
       default_entity_id: binary_sensor.unavailable_moroz
       name: "Морозилка недоступна, так?"

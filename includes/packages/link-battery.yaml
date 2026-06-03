@@ -141,31 +141,6 @@ link_battery:
                  {{"\U0001F4C9"}} Рівень заряду батареї проблемних пристроїв
                  {{ ns.lines | join('\n') if ns.lines else 'Проблемних батарей немає' }}
 
-      last_seen_report:
-        alias: Звіт про пристрої без оновлення понад 24 години
-        sequence:
-         - service: notify.send_message
-           data:
-             entity_id: notify.telegram_bot_1342277784_598590244
-             message: >
-                 {%- set ns = namespace(rows=[], lines=[]) -%}
-                 {%- for sensor in states.sensor if sensor.entity_id.endswith('_last_seen') -%}
-                   {%- set seconds = (as_timestamp(now()) - as_timestamp(sensor.state, 0)) | int(0) -%}
-                   {%- if seconds > 86400 -%}
-                     {%- set days = seconds // 86400 -%}
-                     {%- set hours = (seconds % 86400) // 3600 -%}
-                     {%- set minutes = (seconds % 3600) // 60 -%}
-                     {%- set remaining_seconds = seconds % 60 -%}
-                     {%- set age = days ~ 'd ' ~ hours ~ 'h ' ~ minutes ~ 'm ' ~ remaining_seconds ~ 's' -%}
-                     {%- set ns.rows = ns.rows + [(seconds, sensor.name, age)] -%}
-                   {%- endif -%}
-                 {%- endfor -%}
-                 {%- for seconds, name, age in ns.rows | sort(reverse=true) -%}
-                   {%- set ns.lines = ns.lines + [name ~ ': ' ~ age] -%}
-                 {%- endfor -%}
-                 {{"\U000023F1"}} Пристрої без оновлення понад 24 години
-                 {{ ns.lines | join('\n') if ns.lines else 'Прострочених last_seen немає' }}
-
       moroz_report:
         alias: Звіт про стан морозілки
         sequence:
@@ -175,7 +150,33 @@ link_battery:
              message: >
                  {{"\U0001F4F8"}} {{ states('binary_sensor.unavailable_moroz') }} проблема з розеткою морозілки (on = проблема)
 
-
+      last_seen_report:
+        alias: Звіт про пристрої без оновлення понад 24 години
+        sequence:
+          - service: notify.send_message
+            data:
+              entity_id: notify.telegram_bot_1342277784_598590244
+              message: >
+                {%- set ns = namespace(rows=[], lines=[]) -%}
+                {%- for sensor in states.sensor if sensor.entity_id.endswith('_last_seen') -%}
+                  {%- set ts = as_timestamp(sensor.state, None) -%}
+                  {%- if ts is not none -%}
+                    {%- set seconds = (as_timestamp(now()) - ts) | int(0) -%}
+                    {%- if seconds > 86400 -%}
+                      {%- set days = seconds // 86400 -%}
+                      {%- set hours = (seconds % 86400) // 3600 -%}
+                      {%- set minutes = (seconds % 3600) // 60 -%}
+                      {%- set remaining_seconds = seconds % 60 -%}
+                      {%- set age = days ~ 'd ' ~ hours ~ 'h ' ~ minutes ~ 'm ' ~ remaining_seconds ~ 's' -%}
+                      {%- set ns.rows = ns.rows + [(seconds, sensor.name, age)] -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- for seconds, name, age in ns.rows | sort(reverse=true) -%}
+                  {%- set ns.lines = ns.lines + [name ~ ': ' ~ age] -%}
+                {%- endfor -%}
+                {{"\U000023F1"}} Пристрої без оновлення понад 24 години
+                {{ ns.lines | join('\n') if ns.lines else 'Прострочених last_seen немає' }}
 
     automation:   
     
@@ -197,6 +198,10 @@ link_battery:
                at: "20:02:00"
              - platform: time
                at: "21:02:00"
+             - platform: state
+               entity_id: binary_sensor.unavailable_link_all
+               from: "off"
+               to: "on"
           condition:
              - condition: state
                entity_id: binary_sensor.unavailable_link_all
@@ -238,6 +243,10 @@ link_battery:
                at: "20:03:00"
              - platform: time
                at: "21:03:00"
+             - platform: state
+               entity_id: binary_sensor.unavailable_battery_all
+               from: "off"
+               to: "on"
           condition:
              - condition: state
                entity_id: binary_sensor.unavailable_battery_all
@@ -264,23 +273,25 @@ link_battery:
           alias: send_last_seen_report
           initial_state: true
           trigger:
-             - platform: time
-               at: "16:35:00"
+            - platform: time
+              at: "16:35:00"
           condition:
-             - condition: template
-               value_template: >
-                 {%- set ns = namespace(found=false) -%}
-                 {%- for sensor in states.sensor if sensor.entity_id.endswith('_last_seen') -%}
-                   {%- set seconds = (as_timestamp(now()) - as_timestamp(sensor.state, 0)) | int(0) -%}
-                   {%- if seconds > 86400 -%}
-                     {%- set ns.found = true -%}
-                   {%- endif -%}
-                 {%- endfor -%}
-                 {{ ns.found }}
+            - condition: template
+              value_template: >
+                {%- set ns = namespace(found=false) -%}
+                {%- for sensor in states.sensor if sensor.entity_id.endswith('_last_seen') -%}
+                  {%- set ts = as_timestamp(sensor.state, None) -%}
+                  {%- if ts is not none -%}
+                    {%- set seconds = (as_timestamp(now()) - ts) | int(0) -%}
+                    {%- if seconds > 86400 -%}
+                      {%- set ns.found = true -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {{ ns.found }}
           action:
-             - service: script.turn_on
-               entity_id: script.last_seen_report
-
+            - service: script.turn_on
+              entity_id: script.last_seen_report
 
         - id: moroz звіт
           alias: send_moroz_report
