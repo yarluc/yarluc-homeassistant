@@ -25,11 +25,12 @@ cards:
           {% else %}
           {% set ns = namespace(rows=[]) %}
           {% for sensor in sensors %}
-          {% set ns.rows = ns.rows + [(sensor.state | float(0), sensor.name, sensor.state)] %}
+          {% set is_available = sensor.state != 'unavailable' %}
+          {% set ns.rows = ns.rows + [(is_available, sensor.state | float(0), sensor.name, sensor.state)] %}
           {% endfor %}
           | Device | Link |
           |---|---:|
-          {% for value, name, state in ns.rows | sort(reverse=true) %}
+          {% for is_available, value, name, state in ns.rows | sort %}
           | {{ name }} | {{ state }} |
           {% endfor %}
           {% endif %}
@@ -53,10 +54,10 @@ cards:
           {% endfor %}
           | Device | Battery |
           |---|---:|
-          {% for value, name, state, unit in ns.rows | sort(reverse=true) %}
+          {% for value, name, state, unit in ns.rows | sort %}
           | {{ name }} | {{ state }}{{ unit }} |
           {% endfor %}
-          {% for sensor in binary_sensors %}
+          {% for sensor in binary_sensors | sort(attribute='state', reverse=true) %}
           | {{ sensor.name }} | {{ sensor.state }} |
           {% endfor %}
           {% endif %}
@@ -65,7 +66,8 @@ cards:
         title: Last seen
         content: |
           {% set sensors = states.sensor
-            | selectattr('entity_id', 'search', '_last_seen$')
+            | selectattr('entity_id', 'search', '_last_seen')
+            | rejectattr('state', 'eq', 'unavailable')
             | list %}
           {% if sensors | count == 0 %}
           No last seen sensors found.
