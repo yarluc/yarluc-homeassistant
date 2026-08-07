@@ -147,6 +147,12 @@ cards:
          name: zahrada_krap
        - entity: switch.zahrada1_l2
          name: zahrada_poliv_norm
+    - type: entities
+      title: Останнє увімкнення поливу
+      show_header_toggle: false
+      entities:
+        - entity: var.zahrada1_l1_last_on_time
+        - entity: var.zahrada1_l2_last_on_time
     - type: history-graph
       hours_to_show: 24
       entities:

@@ -78,6 +78,16 @@
     initial_value: 0
     icon: mdi:account-multiple-remove-outline
 
+  zahrada1_l1_last_on_time:
+    friendly_name: 'Останнє увімкнення zahrada1_l1'
+    initial_value: 0
+    icon: mdi:water-pump
+
+  zahrada1_l2_last_on_time:
+    friendly_name: 'Останнє увімкнення zahrada1_l2'
+    initial_value: 0
+    icon: mdi:water-pump
+
   want_temp_vital:
     friendly_name: 'Очикувана темп регул вітяльня'
     initial_value: 20

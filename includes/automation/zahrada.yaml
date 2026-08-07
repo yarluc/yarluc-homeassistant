@@ -29,6 +29,19 @@
       target:
         entity_id: switch.zahrada1_l1
 
+- alias: zahrada1_l1_last_on_time
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: switch.zahrada1_l1
+      from: "on"
+      to: "off"
+  action:
+    - service: var.set
+      data:
+        entity_id: var.zahrada1_l1_last_on_time
+        value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
+
 - alias: zahrada2_l1_on_at_1711
   initial_state: true
   trigger:
@@ -60,3 +73,16 @@
     - service: switch.turn_off
       target:
         entity_id: switch.zahrada1_l2
+
+- alias: zahrada1_l2_last_on_time
+  initial_state: true
+  trigger:
+    - platform: state
+      entity_id: switch.zahrada1_l2
+      from: "on"
+      to: "off"
+  action:
+    - service: var.set
+      data:
+        entity_id: var.zahrada1_l2_last_on_time
+        value_template: "{{ as_timestamp(now()) | timestamp_custom('%H:%M %d-%m-%Y') }}"
