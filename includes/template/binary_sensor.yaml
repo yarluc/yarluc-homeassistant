@@ -5,7 +5,7 @@
       state: >
         {{ is_state('device_tracker.pixel_6_78', 'home')
            or is_state('device_tracker.pixel_nazar', 'home')
-           or is_state('device_tracker.pixel_artem', 'home') }}
+           or is_state('device_tracker.pixel_artem_2', 'home') }}
 
 - binary_sensor:
 

@@ -55,8 +55,8 @@
            or states('sensor.dat_temp_vyl_linkquality')|float == 0
            or states('sensor.dat_temp_vanna_linkquality')|float == 0
            or states('sensor.dat_temp_vital_linkquality')|float == 0
-           or states('sensor.dat_temp_ditach_linkquality')|float == 0
            or states('sensor.dat_temp_spal_linkquality')|float == 0
+           or states('sensor.dat_temp_ditach_linkquality')|float == 0
            or states('sensor.sw_kor1_vchid_linkquality')|float == 0
            or states('sensor.sw_kor2_linkquality')|float == 0
            or states('sensor.sw_kor3_komora_linkquality')|float == 0
@@ -86,6 +86,7 @@
            or states('sensor.lamp_kor2_linkquality')|float == 0 }}
       icon: mdi:alien-outline
 
+
     - device_class: safety
       default_entity_id: binary_sensor.unavailable_battery_all
       name: "Є слабкий заряд батареї"
@@ -114,7 +115,7 @@
            or states('sensor.sw_kuchnya_battery')|float < 40
            or states('sensor.water_kuch1_battery')|float < 40
            or states('sensor.dat_rain1_battery')|float < 40
-           or states('sensor.zahrada1_battery')|float < 26
+           or states('sensor.zahrada1_battery')|float < 21
            or is_state('binary_sensor.term_vanna3_battery_low', 'on')
            or is_state('binary_sensor.term_spal3_battery_low', 'on')
            or is_state('binary_sensor.term_ditach3_battery_low', 'on')
@@ -126,6 +127,8 @@
            or states('sensor.dat_temp_ditach_battery')|float < 40
            or states('sensor.dat_temp_spal_battery')|float < 40 }}
       icon: mdi:alien
+
+           # or states('sensor.dat_temp_ditach_battery')|float < 40
 
     - device_class: problem
       default_entity_id: binary_sensor.last_seen_over_24h

@@ -22,8 +22,6 @@
   friendly_name: dat_ruch_spal
 '0x00158d00073a2ca8':
   friendly_name: dat_ruch_pidjzd
-'0x00158d0004496aba':
-  friendly_name: dat_temp_ditach
 '0x00158d000852b688':
   friendly_name: dat_ruch_tual2
 '0x00158d0003d0aada':
@@ -130,3 +128,5 @@
   friendly_name: dat_rain1
 '0xa4c13813af8247c0':
   friendly_name: socket4_immax
+'0xa4c138c18649b371':
+  friendly_name: dat_temp_ditach

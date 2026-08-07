@@ -2,9 +2,9 @@
   "metadata": {
     "format": "zigpy/open-coordinator-backup",
     "version": 1,
-    "source": "zigbee-herdsman@10.0.5",
+    "source": "zigbee-herdsman@10.8.0",
     "internal": {
-      "date": "2026-06-02T14:00:07.688Z",
+      "date": "2026-08-07T12:07:28.946Z",
       "znpVersion": 1
     }
   },
@@ -25,7 +25,7 @@
   "network_key": {
     "key": "01030407090b0d0f01020406090a0c0d",
     "sequence_number": 0,
-    "frame_counter": 9584109
+    "frame_counter": 10006780
   },
   "devices": [
     {
@@ -85,7 +85,7 @@
       "link_key": {
         "key": "9f504e01e37fcb69979ee9debfe7a122",
         "rx_counter": 0,
-        "tx_counter": 495
+        "tx_counter": 506
       }
     },
     {
@@ -140,7 +140,7 @@
       "link_key": {
         "key": "622ec5e52da6abbac5f1997d47eda374",
         "rx_counter": 0,
-        "tx_counter": 495
+        "tx_counter": 506
       }
     },
     {
@@ -150,7 +150,7 @@
       "link_key": {
         "key": "0acfa95e0fd8ef4492a5e256c17f3018",
         "rx_counter": 0,
-        "tx_counter": 484
+        "tx_counter": 495
       }
     },
     {
